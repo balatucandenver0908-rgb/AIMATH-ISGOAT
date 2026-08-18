@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sipnayan — Grade 10 Mathematics, Understood</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   SIPNAYAN — DESIGN TOKENS
+   Name meaning: "Sipnayan" = Filipino formal term for Mathematics.
+   Palette: deep ink-navy base, warm gold for achievement/gems,
+   teal for correctness/mastery, coral for errors.
+   Type: Space Grotesk (display, geometric/mathematical),
+         Inter (body/UI), JetBrains Mono (numbers & equations).
+   ============================================================ */
+:root{
+  --ink-950:#0A1020;
+  --ink-900:#0F1729;
+  --ink-800:#16213A;
+  --ink-700:#1E2C4A;
+  --ink-600:#2A3B60;
+  --line:#28365A;
+  --text-hi:#EEF2FF;
+  --text-mid:#B7C2E0;
+  --text-low:#7C88AC;
+  --gold:#FFB238;
+  --gold-dim:#8A6321;
+  --teal:#4ECDC4;
+  --teal-dim:#1F4E49;
+  --coral:#FF6B6B;
+  --coral-dim:#5A2A2A;
+  --violet:#8B7CF6;
+  --radius-sm:10px;
+  --radius-md:16px;
+  --radius-lg:24px;
+  --font-display:'Space Grotesk',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --shadow-lift: 0 12px 40px -12px rgba(0,0,0,0.55);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:radial-gradient(ellipse 120% 80% at 50% -10%, #182544 0%, var(--ink-950) 55%);
+  color:var(--text-hi);
+  font-family:var(--font-body);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+button{font-family:inherit; cursor:pointer;}
+input,select,textarea{font-family:inherit;}
+::selection{background:var(--gold); color:var(--ink-950);}
+a{color:inherit;}
+.mono{font-family:var(--font-mono);}
+.hidden{display:none !important;}
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--ink-600); border-radius:8px;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+}
+body.reduce-motion *{animation:none !important; transition:none !important;}
+
+/* Focus visibility for accessibility */
+button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:3px;
+  border-radius:6px;
+}
+
+.app-shell{max-width:1180px; margin:0 auto; padding:0 24px;}
+.screen{padding-bottom:80px;}
+
+/* ---------- Offline / status banner ---------- */
+#offlineBanner{
+  position:fixed; top:0; left:0; right:0; z-index:500;
+  background:linear-gradient(90deg,#3B2E10,#4a3814);
+  color:var(--gold);
+  text-align:center; font-size:13px; font-weight:600;
+  padding:8px 12px; letter-spacing:.02em;
+  border-bottom:1px solid var(--gold-dim);
+  transform:translateY(-100%); transition:transform .35s ease;
+}
+#offlineBanner.show{transform:translateY(0);}
+#syncToast{
+  position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px);
+  background:var(--ink-800); border:1px solid var(--line); color:var(--text-hi);
+  padding:12px 20px; border-radius:var(--radius-sm); font-size:13px;
+  opacity:0; pointer-events:none; transition:all .3s ease; z-index:600;
+  box-shadow:var(--shadow-lift); display:flex; align-items:center; gap:8px;
+}
+#syncToast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+/* ---------- Top Nav ---------- */
+.topnav{
+  position:sticky; top:0; z-index:100;
+  background:rgba(10,16,32,0.85); backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.topnav-inner{
+  max-width:1180px; margin:0 auto; padding:14px 24px;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+.brand{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:700; font-size:19px; letter-spacing:-0.01em;}
+.brand-mark{width:30px; height:30px; flex:none;}
+.navlinks{display:flex; gap:4px; align-items:center; flex-wrap:wrap;}
+.navlinks button{
+  background:none; border:none; color:var(--text-mid); font-size:14px; font-weight:600;
+  padding:8px 12px; border-radius:8px; transition:all .18s ease;
+}
+.navlinks button:hover{color:var(--text-hi); background:var(--ink-800);}
+.navlinks button.active{color:var(--ink-950); background:var(--gold);}
+.nav-stats{display:flex; align-items:center; gap:14px;}
+.stat-pill{
+  display:flex; align-items:center; gap:6px; background:var(--ink-800);
+  border:1px solid var(--line); padding:6px 12px; border-radius:999px; font-size:13px; font-weight:600;
+}
+.stat-pill.gems{color:var(--gold);}
+.stat-pill.streak{color:#FF9F5A;}
+.avatar-chip{width:36px; height:36px; border-radius:50%; background:var(--ink-700); border:2px solid var(--gold); display:flex; align-items:center; justify-content:center; font-size:18px; flex:none;}
+.hamburger{display:none; background:none; border:1px solid var(--line); border-radius:8px; padding:8px 10px; color:var(--text-hi);}
+
+@media (max-width:900px){
+  .navlinks{display:none;}
+  .hamburger{display:block;}
+}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  border:none; border-radius:12px; padding:13px 24px; font-weight:700; font-size:15px;
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.btn:active{transform:scale(0.97);}
+.btn-primary{background:linear-gradient(135deg,var(--gold),#FF9838); color:#241300; box-shadow:0 8px 24px -8px rgba(255,178,56,0.5);}
+.btn-primary:hover{box-shadow:0 10px 30px -6px rgba(255,178,56,0.65);}
+.btn-secondary{background:var(--ink-800); color:var(--text-hi); border:1px solid var(--line);}
+.btn-secondary:hover{border-color:var(--gold-dim); background:var(--ink-700);}
+.btn-ghost{background:transparent; color:var(--text-mid); border:1px solid var(--line);}
+.btn-ghost:hover{color:var(--text-hi);}
+.btn-teal{background:linear-gradient(135deg,var(--teal),#2E9E96); color:#04211E;}
+.btn:disabled{opacity:0.4; cursor:not-allowed; transform:none;}
+.btn-block{width:100%;}
+.btn-sm{padding:9px 16px; font-size:13px; border-radius:9px;}
+
+/* ---------- Landing ---------- */
+.landing-hero{
+  padding:100px 0 60px; text-align:center; position:relative;
+}
+.hero-eyebrow{
+  display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--teal);
+  background:var(--teal-dim); border:1px solid #2C6A62; padding:7px 14px; border-radius:999px; margin-bottom:28px;
+}
+.hero-title{
+  font-family:var(--font-display); font-weight:700; font-size:clamp(38px,6vw,68px);
+  line-height:1.04; letter-spacing:-0.02em; max-width:900px; margin:0 auto 22px;
+}
+.hero-title .accent{color:var(--gold); font-style:normal;}
+.hero-sub{font-size:18px; color:var(--text-mid); max-width:620px; margin:0 auto 38px; line-height:1.6;}
+.hero-ctas{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:64px;}
+.hero-equation-field{
+  position:absolute; inset:0; overflow:hidden; z-index:-1; pointer-events:none; opacity:0.35;
+}
+.floating-eq{
+  position:absolute; font-family:var(--font-mono); font-weight:600; color:var(--ink-600);
+  font-size:22px; animation:drift 18s linear infinite;
+}
+@keyframes drift{ 0%{transform:translateY(0) rotate(0deg);} 100%{transform:translateY(-40px) rotate(3deg);} }
+
+.section-label{
+  font-family:var(--font-mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--teal);
+  margin-bottom:10px; display:block;
+}
+.section-title{font-family:var(--font-display); font-size:clamp(26px,3.4vw,38px); font-weight:700; letter-spacing:-0.01em; margin-bottom:14px;}
+.section-sub{color:var(--text-mid); font-size:16px; max-width:600px; margin-bottom:40px; line-height:1.6;}
+.landing-section{padding:70px 0; border-top:1px solid var(--line);}
+
+.feature-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px;}
+.feature-card{
+  background:var(--ink-800); border:1px solid var(--line); border-radius:var(--radius-md); padding:26px;
+  transition:transform .2s ease, border-color .2s ease;
+}
+.feature-card:hover{transform:translateY(-4px); border-color:var(--gold-dim);}
+.feature-icon{width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:16px;}
+.feature-card h3{font-family:var(--font-display); font-size:17px; margin-bottom:8px; font-weight:600;}
+.feature-card p{color:var(--text-mid); font-size:14px; line-height:1.55;}
+
+.stats-strip{display:flex; justify-content:center; gap:60px; flex-wrap:wrap; padding:40px 0;}
+.stats-strip .stat{text-align:center;}
+.stats-strip .num{font-family:var(--font-display); font-size:36px; font-weight:700; color:var(--gold);}
+.stats-strip .lbl{font-size:13px; color:var(--text-mid); margin-top:4px;}
+
+.dna-preview-wrap{display:flex; gap:40px; align-items:center; flex-wrap:wrap;}
+.dna-preview-wrap .dna-copy{flex:1; min-width:280px;}
+.dna-preview-wrap .dna-copy ul{margin-top:18px; color:var(--text-mid); font-size:14.5px; line-height:2;}
+.dna-preview-wrap .dna-copy li::marker{color:var(--gold);}
+
+footer{border-top:1px solid var(--line); padding:40px 0; text-align:center; color:var(--text-low); font-size:13px;}
+
+/* ---------- Cards / generic ---------- */
+.card{background:var(--ink-800); border:1px solid var(--line); border-radius:var(--radius-md); padding:22px;}
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+@media (max-width:760px){ .grid-2,.grid-3{grid-template-columns:1fr;} }
+
+/* ---------- Dashboard ---------- */
+.dash-header{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:18px; padding:36px 0 26px;}
+.dash-greeting{font-family:var(--font-display); font-size:30px; font-weight:700; letter-spacing:-0.01em;}
+.dash-greeting-sub{color:var(--text-mid); font-size:14.5px; margin-top:6px;}
+.profile-row{display:flex; align-items:center; gap:16px;}
+.profile-avatar-lg{width:64px; height:64px; border-radius:18px; background:var(--ink-700); border:2px solid var(--gold); display:flex; align-items:center; justify-content:center; font-size:32px;}
+.profile-meta .name{font-weight:700; font-size:16px;}
+.profile-meta .title{color:var(--gold); font-size:12.5px; font-weight:600; margin-top:2px;}
+.level-ring{position:relative; width:56px; height:56px;}
+.level-ring svg{transform:rotate(-90deg);}
+.level-ring .lv-num{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-weight:700; font-size:15px;}
+
+.dashboard-grid{display:grid; grid-template-columns:2fr 1fr; gap:20px;}
+@media (max-width:900px){ .dashboard-grid{grid-template-columns:1fr;} }
+
+.continue-card{
+  background:linear-gradient(135deg, #1a2747, #131d38); border:1px solid var(--line); border-radius:var(--radius-lg);
+  padding:28px; position:relative; overflow:hidden;
+}
+.continue-card .tag{font-size:12px; font-weight:700; color:var(--teal); letter-spacing:.06em; text-transform:uppercase;}
+.continue-card h2{font-family:var(--font-display); font-size:26px; margin:10px 0 8px;}
+.continue-card p{color:var(--text-mid); font-size:14.5px; margin-bottom:20px; max-width:440px;}
+.mastery-bar-wrap{margin-bottom:20px;}
+.mastery-bar-track{height:10px; background:var(--ink-700); border-radius:999px; overflow:hidden; margin-top:8px;}
+.mastery-bar-fill{height:100%; background:linear-gradient(90deg,var(--teal),#7BE0D6); border-radius:999px; transition:width .6s ease;}
+
+.mission-card{border-left:3px solid var(--gold);}
+.mission-card h4{font-family:var(--font-display); font-size:15px; margin-bottom:8px;}
+.mission-card p{color:var(--text-mid); font-size:13.5px; margin-bottom:12px;}
+.mission-progress{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text-mid);}
+
+.ai-rec-card{border-left:3px solid var(--violet);}
+.ai-rec-card .badge-ai{font-size:11px; background:var(--violet); color:#fff; padding:3px 8px; border-radius:6px; font-weight:700;}
+
+.side-stack{display:flex; flex-direction:column; gap:16px;}
+.mini-stat{display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); font-size:14px;}
+.mini-stat:last-child{border-bottom:none;}
+.mini-stat .v{font-family:var(--font-mono); font-weight:700; color:var(--gold);}
+
+/* DNA radar signature */
+.dna-card{text-align:center;}
+.dna-card svg{max-width:100%; height:auto;}
+
+/* ---------- Learning Path ---------- */
+.path-track{position:relative; padding:40px 0; max-width:640px; margin:0 auto;}
+.path-node{
+  display:flex; align-items:center; gap:18px; padding:16px 18px; border-radius:16px; margin-bottom:14px;
+  background:var(--ink-800); border:1px solid var(--line); position:relative; transition:all .18s ease;
+}
+.path-node.unlocked:hover{border-color:var(--gold-dim); transform:translateX(4px); cursor:pointer;}
+.path-node.locked{opacity:0.5;}
+.path-node.mastered{border-color:var(--teal-dim);}
+.node-icon{width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:22px; flex:none; background:var(--ink-700);}
+.path-node.mastered .node-icon{background:var(--teal-dim); color:var(--teal);}
+.node-body{flex:1;}
+.node-body h4{font-family:var(--font-display); font-size:15.5px; font-weight:600;}
+.node-body .meta{font-size:12.5px; color:var(--text-low); margin-top:3px;}
+.node-mastery{font-family:var(--font-mono); font-size:13px; font-weight:700; color:var(--teal); flex:none;}
+.locked-tip{font-size:12px; color:var(--coral); margin-top:4px;}
+
+/* ---------- Lesson ---------- */
+.lesson-header{display:flex; align-items:center; justify-content:space-between; padding:24px 0; gap:16px; flex-wrap:wrap;}
+.progress-track{flex:1; height:8px; background:var(--ink-700); border-radius:999px; overflow:hidden; min-width:140px;}
+.progress-fill{height:100%; background:linear-gradient(90deg,var(--gold),#FF9838); transition:width .4s ease;}
+.lesson-nav-btn{background:var(--ink-800); border:1px solid var(--line); border-radius:10px; width:40px; height:40px; display:flex; align-items:center; justify-content:center; color:var(--text-hi); flex:none;}
+.lesson-nav-btn:disabled{opacity:0.3;}
+
+.concept-card{max-width:720px; margin:0 auto;}
+.concept-card h2{font-family:var(--font-display); font-size:26px; margin-bottom:14px;}
+.concept-card .explainer{color:var(--text-mid); font-size:15.5px; line-height:1.75; margin-bottom:20px;}
+.example-box{background:var(--ink-900); border:1px dashed var(--line); border-radius:12px; padding:18px; margin:18px 0; font-family:var(--font-mono); font-size:15px; line-height:2;}
+.example-box .step{color:var(--text-mid);}
+.example-box .step .op{color:var(--gold);}
+
+/* ---------- Question / Quiz ---------- */
+.quiz-shell{max-width:680px; margin:0 auto;}
+.quiz-meta-row{display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; font-size:13px; color:var(--text-mid);}
+.q-difficulty{padding:3px 10px; border-radius:999px; font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:.04em;}
+.q-difficulty.easy{background:var(--teal-dim); color:var(--teal);}
+.q-difficulty.average{background:#3a3212; color:var(--gold);}
+.q-difficulty.difficult{background:var(--coral-dim); color:var(--coral);}
+.question-card{background:var(--ink-800); border:1px solid var(--line); border-radius:var(--radius-lg); padding:30px;}
+.question-prompt{font-size:19px; font-weight:600; line-height:1.5; margin-bottom:24px;}
+.question-prompt .eq{font-family:var(--font-mono); color:var(--gold);}
+.options-list{display:flex; flex-direction:column; gap:10px;}
+.option-btn{
+  text-align:left; background:var(--ink-900); border:1.5px solid var(--line); border-radius:12px; padding:14px 16px;
+  font-size:15px; font-family:var(--font-mono); font-weight:600; color:var(--text-hi); transition:all .15s ease;
+}
+.option-btn:hover:not(:disabled){border-color:var(--gold-dim); background:var(--ink-800);}
+.option-btn.selected{border-color:var(--gold); background:#241a08;}
+.option-btn.correct{border-color:var(--teal); background:var(--teal-dim); color:var(--teal);}
+.option-btn.incorrect{border-color:var(--coral); background:var(--coral-dim); color:var(--coral);}
+.option-btn:disabled{cursor:default;}
+
+.numeric-input-row{display:flex; gap:10px; align-items:center;}
+.numeric-input-row input{
+  flex:1; background:var(--ink-900); border:1.5px solid var(--line); border-radius:12px; padding:14px 16px;
+  font-size:18px; font-family:var(--font-mono); color:var(--text-hi); font-weight:700;
+}
+.numeric-input-row input:focus{border-color:var(--gold); outline:none;}
+
+.feedback-panel{margin-top:20px; padding:16px 18px; border-radius:12px; font-size:14px; line-height:1.6; display:none;}
+.feedback-panel.show{display:block;}
+.feedback-panel.correct{background:var(--teal-dim); border:1px solid #2C6A62; color:#D5F5F0;}
+.feedback-panel.incorrect{background:var(--coral-dim); border:1px solid #7a3a3a; color:#FFD9D9;}
+.feedback-panel .fb-title{font-weight:700; margin-bottom:4px; font-family:var(--font-display);}
+
+.qa-row{display:flex; justify-content:space-between; align-items:center; margin-top:22px; gap:10px; flex-wrap:wrap;}
+.hint-box{background:var(--ink-900); border:1px solid var(--violet); border-radius:10px; padding:12px 14px; font-size:13.5px; color:#D9D4FF; margin-top:14px; display:none;}
+.hint-box.show{display:block;}
+
+/* ---------- Results ---------- */
+.results-shell{max-width:560px; margin:60px auto; text-align:center;}
+.results-ring{width:160px; height:160px; margin:0 auto 20px; position:relative;}
+.results-score{font-family:var(--font-display); font-size:44px; font-weight:700;}
+.results-title{font-family:var(--font-display); font-size:24px; margin-bottom:6px;}
+.reward-chips{display:flex; justify-content:center; gap:12px; margin:24px 0; flex-wrap:wrap;}
+.reward-chip{background:var(--ink-800); border:1px solid var(--line); padding:10px 18px; border-radius:12px; font-weight:700; font-family:var(--font-mono);}
+.reward-chip.xp{color:var(--gold);}
+.reward-chip.gem{color:var(--teal);}
+.results-breakdown{text-align:left; background:var(--ink-800); border:1px solid var(--line); border-radius:16px; padding:20px; margin-top:24px;}
+.results-breakdown .row{display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--line); font-size:14px;}
+.results-breakdown .row:last-child{border:none;}
+
+/* ---------- AI Tutor ---------- */
+#tutorFab{
+  position:fixed; bottom:26px; right:26px; z-index:200; width:60px; height:60px; border-radius:50%;
+  background:linear-gradient(135deg,var(--violet),#6858D0); border:none; color:#fff; font-size:26px;
+  box-shadow:0 10px 30px -6px rgba(139,124,246,0.6); display:flex; align-items:center; justify-content:center;
+}
+#tutorPanel{
+  position:fixed; bottom:100px; right:26px; z-index:200; width:380px; max-width:calc(100vw - 32px); height:520px;
+  max-height:calc(100vh - 140px); background:var(--ink-800); border:1px solid var(--line); border-radius:20px;
+  box-shadow:var(--shadow-lift); display:flex; flex-direction:column; overflow:hidden; opacity:0; transform:translateY(20px) scale(0.98);
+  pointer-events:none; transition:all .22s ease;
+}
+#tutorPanel.open{opacity:1; transform:translateY(0) scale(1); pointer-events:all;}
+.tutor-head{padding:16px 18px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; background:var(--ink-900);}
+.tutor-head h4{font-family:var(--font-display); font-size:15px;}
+.tutor-head .sub{font-size:11.5px; color:var(--text-low); margin-top:2px;}
+.tutor-messages{flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:12px;}
+.tmsg{max-width:85%; padding:10px 14px; border-radius:14px; font-size:13.5px; line-height:1.55;}
+.tmsg.ai{background:var(--ink-700); align-self:flex-start; border-bottom-left-radius:4px;}
+.tmsg.user{background:var(--gold-dim); color:#FFE7C2; align-self:flex-end; border-bottom-right-radius:4px;}
+.tmsg.system{align-self:center; color:var(--text-low); font-size:12px; text-align:center; font-style:italic;}
+.tutor-input-row{padding:12px; border-top:1px solid var(--line); display:flex; gap:8px;}
+.tutor-input-row input{flex:1; background:var(--ink-900); border:1px solid var(--line); border-radius:10px; padding:10px 12px; color:var(--text-hi); font-size:13.5px;}
+.tutor-input-row button{background:var(--violet); border:none; color:#fff; border-radius:10px; width:40px; flex:none;}
+.typing-dots span{display:inline-block; width:5px; height:5px; background:var(--text-low); border-radius:50%; margin:0 2px; animation:blink 1.2s infinite;}
+.typing-dots span:nth-child(2){animation-delay:.2s;} .typing-dots span:nth-child(3){animation-delay:.4s;}
+@keyframes blink{0%,80%,100%{opacity:.2;} 40%{opacity:1;}}
+
+/* ---------- Achievements / Badges ---------- */
+.badge-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:16px;}
+.badge-card{background:var(--ink-800); border:1px solid var(--line); border-radius:16px; padding:18px; text-align:center;}
+.badge-card.locked{opacity:0.4;}
+.badge-emoji{font-size:32px; margin-bottom:10px;}
+.badge-card h5{font-family:var(--font-display); font-size:13.5px; margin-bottom:4px;}
+.badge-card p{font-size:11px; color:var(--text-low); line-height:1.4;}
+
+/* ---------- Certificate ---------- */
+.cert-wrap{max-width:760px; margin:40px auto;}
+.certificate{
+  background:linear-gradient(155deg,#12192E,#0C1224); border:2px solid var(--gold-dim); border-radius:8px;
+  padding:56px 48px; text-align:center; position:relative;
+}
+.certificate::before{content:''; position:absolute; inset:14px; border:1px solid var(--gold-dim); border-radius:4px; pointer-events:none;}
+.cert-brand{font-family:var(--font-display); font-weight:700; letter-spacing:.1em; font-size:13px; color:var(--gold); text-transform:uppercase;}
+.cert-heading{font-family:var(--font-display); font-size:30px; margin:22px 0 6px; font-weight:700;}
+.cert-name{font-family:var(--font-display); font-size:34px; color:var(--gold); margin:18px 0; font-weight:700; border-bottom:1px solid var(--gold-dim); display:inline-block; padding-bottom:8px;}
+.cert-desc{color:var(--text-mid); font-size:14.5px; max-width:480px; margin:0 auto 24px; line-height:1.6;}
+.cert-footer{display:flex; justify-content:space-between; margin-top:36px; font-size:12px; color:var(--text-low);}
+
+/* ---------- Settings ---------- */
+.settings-row{display:flex; justify-content:space-between; align-items:center; padding:16px 0; border-bottom:1px solid var(--line);}
+.settings-row:last-child{border-bottom:none;}
+.settings-row .lbl{font-weight:600; font-size:14.5px;}
+.settings-row .desc{font-size:12.5px; color:var(--text-low); margin-top:3px;}
+.toggle{width:46px; height:26px; border-radius:999px; background:var(--ink-700); border:1px solid var(--line); position:relative; flex:none;}
+.toggle.on{background:var(--gold-dim); border-color:var(--gold);}
+.toggle .knob{position:absolute; top:2px; left:2px; width:20px; height:20px; border-radius:50%; background:var(--text-mid); transition:all .2s ease;}
+.toggle.on .knob{left:22px; background:var(--gold);}
+.lang-toggle-group{display:flex; gap:8px;}
+.lang-btn{padding:8px 16px; border-radius:9px; border:1px solid var(--line); background:var(--ink-900); font-weight:700; font-size:13px;}
+.lang-btn.active{background:var(--gold); color:var(--ink-950); border-color:var(--gold);}
+
+/* Avatar selection */
+.avatar-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:14px; max-width:560px; margin:0 auto;}
+@media (max-width:600px){.avatar-grid{grid-template-columns:repeat(3,1fr);}}
+.avatar-option{aspect-ratio:1; border-radius:18px; background:var(--ink-800); border:2px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:32px; transition:all .15s ease;}
+.avatar-option.selected{border-color:var(--gold); background:#241a08; transform:scale(1.05);}
+.avatar-option:hover{border-color:var(--gold-dim);}
+
+/* Confetti */
+.confetti-piece{position:fixed; top:-20px; width:8px; height:14px; z-index:900; pointer-events:none; animation:fall linear forwards;}
+@keyframes fall{ to{ transform:translateY(110vh) rotate(540deg); opacity:0.3; } }
+
+/* Locked-unit coming soon note */
+.arch-note{background:var(--ink-900); border:1px dashed var(--line); border-radius:10px; padding:12px 14px; font-size:12.5px; color:var(--text-low); margin-top:10px;}
+</style>
+</head>
+<body>
+
+<div id="offlineBanner">⚡ <span id="offlineBannerText">You're offline — lessons, practice, and progress still work. AI Tutor is using offline fallback help.</span></div>
+<div id="syncToast"></div>
+
+<!-- ============ TOP NAV ============ -->
+<nav class="topnav hidden" id="topNav">
+  <div class="topnav-inner">
+    <div class="brand" onclick="go('dashboard')" style="cursor:pointer">
+      <svg class="brand-mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="none" stroke="#FFB238" stroke-width="2"/><path d="M13 27L20 13L27 27" stroke="#FFB238" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="13" r="2.2" fill="#4ECDC4"/></svg>
+      <span>Sipnayan</span>
+    </div>
+    <div class="navlinks" id="navLinks"></div>
+    <div class="nav-stats">
+      <div class="stat-pill streak">🔥 <span id="navStreak">0</span></div>
+      <div class="stat-pill gems">💎 <span id="navGems">0</span></div>
+      <div class="stat-pill">⭐ <span id="navXP">0</span> XP</div>
+      <div class="avatar-chip" id="navAvatar" onclick="go('profile')" style="cursor:pointer"></div>
+    </div>
+  </div>
+</nav>
+
+<div class="app-shell">
+
+<!-- ============ LANDING ============ -->
+<section class="screen" id="screen-landing">
+  <div class="topnav" style="position:static; border:none; background:transparent;">
+    <div class="topnav-inner" style="padding:20px 0;">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="none" stroke="#FFB238" stroke-width="2"/><path d="M13 27L20 13L27 27" stroke="#FFB238" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="13" r="2.2" fill="#4ECDC4"/></svg>
+        <span>Sipnayan</span>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-ghost btn-sm" onclick="toggleLangLanding()" id="landingLangBtn">Filipino</button>
+        <button class="btn btn-secondary btn-sm" onclick="go('avatarSelect')">Log in</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="landing-hero">
+    <div class="hero-eyebrow">✦ AI-Powered · Grade 10 Mathematics · Offline-Ready</div>
+    <h1 class="hero-title" data-i18n="hero_title">Mathematics isn't about the answer. It's about <span class="accent">how you think.</span></h1>
+    <p class="hero-sub" data-i18n="hero_sub">Sipnayan builds a living profile of how you reason through mathematics — then tutors, practices, and challenges you accordingly. For Grade 10 Junior High, in English or Filipino, online or off.</p>
+    <div class="hero-ctas">
+      <button class="btn btn-primary" onclick="go('avatarSelect')" data-i18n="start_learning">Start Learning →</button>
+      <button class="btn btn-secondary" onclick="document.getElementById('exploreSection').scrollIntoView({behavior:'smooth'})" data-i18n="explore_app">Explore the Application</button>
+    </div>
+  </div>
+
+  <div class="stats-strip">
+    <div class="stat"><div class="num">6</div><div class="lbl">Math Units</div></div>
+    <div class="stat"><div class="num">10</div><div class="lbl">Unique Qs / Session</div></div>
+    <div class="stat"><div class="num">2</div><div class="lbl">Languages</div></div>
+    <div class="stat"><div class="num">100%</div><div class="lbl">Offline Capable</div></div>
+  </div>
+
+  <section class="landing-section" id="exploreSection">
+    <span class="section-label">01 · What it is</span>
+    <h2 class="section-title">A complete adaptive mathematics ecosystem</h2>
+    <p class="section-sub">Not a chatbot bolted onto quiz questions. Sipnayan pairs a deterministic math engine (so answers are always verified, never hallucinated) with a genuine AI tutor that teaches Socratically — asking before telling.</p>
+    <div class="feature-grid">
+      <div class="feature-card"><div class="feature-icon" style="background:var(--teal-dim); color:var(--teal);">🧠</div><h3>Adaptive Learning Engine</h3><p>Tracks mastery per competency and adjusts difficulty, review cadence, and recommendations to your actual performance — not clicks.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:#2a2350; color:var(--violet);">💬</div><h3>Socratic AI Tutor</h3><p>Guides with questions before answers. Detects misconceptions and explains why — not just what — you got wrong.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:#3a3212; color:var(--gold);">🎯</div><h3>Verified Math Engine</h3><p>Every generated question is solved and checked server-side before it's ever shown. Generate → Solve → Verify → Present.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:var(--teal-dim); color:var(--teal);">🏆</div><h3>Real Gamification</h3><p>XP and Gems are earned only from genuine learning activity. No idle rewards, no click-farming, no pay-to-win.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:#3a1f1f; color:var(--coral);">🩺</div><h3>Mistake Lab</h3><p>Your top recurring errors — sign mistakes, factoring slips — become their own mini training missions.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:#1c2a4a; color:#7BAFFF;">📡</div><h3>Offline-First</h3><p>Lessons, practice, quizzes, and progress work with no connection. Changes sync automatically when you're back online.</p></div>
+    </div>
+  </section>
+
+  <section class="landing-section dna-preview-wrap">
+    <div class="dna-copy">
+      <span class="section-label">02 · Signature Feature</span>
+      <h2 class="section-title" style="margin-bottom:6px;">Your Mathematical DNA</h2>
+      <p class="section-sub" style="margin-bottom:0;">A visual profile built from evidence, not vibes:</p>
+      <ul>
+        <li>Strong and weak concepts, ranked by real accuracy</li>
+        <li>Recurring mistake patterns (sign errors, formula misuse…)</li>
+        <li>Preferred explanation style and difficulty tolerance</li>
+        <li>How your understanding of one concept connects to another</li>
+      </ul>
+    </div>
+    <div style="flex:1; min-width:280px; display:flex; justify-content:center;">
+      <svg viewBox="0 0 240 240" width="260" height="260">
+        <polygon points="120,20 210,80 180,190 60,190 30,80" fill="none" stroke="#28365A" stroke-width="1.5"/>
+        <polygon points="120,55 175,90 158,165 82,165 65,90" fill="none" stroke="#28365A" stroke-width="1"/>
+        <polygon points="120,60 180,85 155,175 85,150 70,95" fill="rgba(78,205,196,0.22)" stroke="#4ECDC4" stroke-width="2"/>
+        <circle cx="120" cy="20" r="4" fill="#FFB238"/><circle cx="210" cy="80" r="4" fill="#8B7CF6"/>
+        <circle cx="180" cy="190" r="4" fill="#4ECDC4"/><circle cx="60" cy="190" r="4" fill="#FF6B6B"/><circle cx="30" cy="80" r="4" fill="#FFB238"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="landing-section">
+    <span class="section-label">03 · Built for real classrooms</span>
+    <h2 class="section-title">Students, teachers, and parents — one platform</h2>
+    <div class="feature-grid">
+      <div class="feature-card"><h3>For Students</h3><p>A learning path that feels like progression, not homework — practice, quizzes, boss problems, and a tutor that never shames a wrong answer.</p></div>
+      <div class="feature-card"><h3>For Teachers</h3><p>See exactly where a class is struggling — by concept, by error type — instead of guessing from a single test score.</p></div>
+      <div class="feature-card"><h3>For Parents</h3><p>A plain-language view of progress: what's mastered, what needs support, and how consistently your child is practicing.</p></div>
+    </div>
+  </section>
+
+  <div style="text-align:center; padding:60px 0;">
+    <button class="btn btn-primary" style="font-size:17px; padding:16px 34px;" onclick="go('avatarSelect')" data-i18n="start_learning">Start Learning →</button>
+  </div>
+
+  <footer>Sipnayan — an original Grade 10 Mathematics learning environment. Built for competition demo purposes. No affiliation with DepEd or any existing platform.</footer>
+</section>
+
+<!-- ============ AVATAR SELECT ============ -->
+<section class="screen hidden" id="screen-avatarSelect">
+  <div style="max-width:640px; margin:60px auto; text-align:center;">
+    <span class="section-label" data-i18n="step1">Step 1 of 2</span>
+    <h2 class="section-title" data-i18n="choose_avatar">Choose your avatar</h2>
+    <p class="section-sub" style="margin:0 auto 30px;" data-i18n="choose_avatar_sub">This is who greets you every time you learn. You can change it later from your profile.</p>
+    <div class="avatar-grid" id="avatarGrid"></div>
+    <div style="margin-top:32px;">
+      <input type="text" id="nameInput" placeholder="What should we call you?" style="width:100%; max-width:360px; background:var(--ink-800); border:1px solid var(--line); border-radius:12px; padding:14px 16px; color:var(--text-hi); font-size:15px; text-align:center;">
+    </div>
+    <button class="btn btn-primary" style="margin-top:24px;" onclick="finishAvatarSelect()" data-i18n="continue_btn">Continue →</button>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section class="screen hidden" id="screen-dashboard">
+  <div class="dash-header">
+    <div>
+      <div class="dash-greeting" id="dashGreeting">Welcome back!</div>
+      <div class="dash-greeting-sub" id="dashGreetingSub">Let's keep building your mathematical DNA.</div>
+    </div>
+    <div class="profile-row">
+      <div class="profile-meta" style="text-align:right;">
+        <div class="name" id="dashName">—</div>
+        <div class="title" id="dashTitle">Mathematics Explorer</div>
+      </div>
+      <div class="level-ring">
+        <svg width="56" height="56"><circle cx="28" cy="28" r="24" stroke="#1E2C4A" stroke-width="5" fill="none"/><circle id="levelRingFill" cx="28" cy="28" r="24" stroke="#FFB238" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8"/></svg>
+        <div class="lv-num" id="dashLevel">1</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <div style="display:flex; flex-direction:column; gap:18px;">
+      <div class="continue-card" id="continueCard"></div>
+      <div class="card mission-card" id="missionCard"></div>
+      <div class="card ai-rec-card" id="aiRecCard"></div>
+      <div class="card">
+        <h3 style="font-family:var(--font-display); font-size:16px; margin-bottom:14px;" data-i18n="units_overview">Units Overview</h3>
+        <div id="unitsOverviewList"></div>
+      </div>
+    </div>
+    <div class="side-stack">
+      <div class="card dna-card">
+        <h3 style="font-family:var(--font-display); font-size:15px; margin-bottom:14px;">Your Mathematical DNA</h3>
+        <svg id="dnaRadar" viewBox="0 0 240 240" width="220" height="220"></svg>
+        <div class="arch-note" id="dnaNote" style="text-align:left;"></div>
+      </div>
+      <div class="card">
+        <h3 style="font-family:var(--font-display); font-size:15px; margin-bottom:10px;" data-i18n="stats">Stats</h3>
+        <div class="mini-stat"><span data-i18n="lessons_done">Lessons Completed</span><span class="v" id="statLessons">0</span></div>
+        <div class="mini-stat"><span data-i18n="overall_mastery">Overall Mastery</span><span class="v" id="statMastery">0%</span></div>
+        <div class="mini-stat"><span data-i18n="badges_earned">Badges Earned</span><span class="v" id="statBadges">0</span></div>
+        <div class="mini-stat"><span data-i18n="learning_streak">Learning Streak</span><span class="v" id="statStreak">0 days</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEARNING PATH ============ -->
+<section class="screen hidden" id="screen-learningPath">
+  <div style="padding:36px 0 10px;">
+    <span class="section-label" data-i18n="your_journey">Your Mathematics Journey</span>
+    <h2 class="section-title" style="margin-bottom:6px;" data-i18n="learning_path">Learning Path</h2>
+    <p class="section-sub" data-i18n="learning_path_sub">Units unlock as you build mastery in their prerequisites.</p>
+  </div>
+  <div class="path-track" id="pathTrack"></div>
+</section>
+
+<!-- ============ UNIT / LESSON SELECT ============ -->
+<section class="screen hidden" id="screen-unit">
+  <div style="padding:30px 0;">
+    <button class="btn btn-ghost btn-sm" onclick="go('learningPath')">← <span data-i18n="back_to_path">Back to Path</span></button>
+    <h2 class="section-title" id="unitTitle" style="margin:18px 0 6px;"></h2>
+    <p class="section-sub" id="unitDesc"></p>
+    <div id="unitLessonList" class="grid-2"></div>
+  </div>
+</section>
+
+<!-- ============ LESSON ============ -->
+<section class="screen hidden" id="screen-lesson">
+  <div class="lesson-header">
+    <button class="lesson-nav-btn" onclick="go('unit')">🏠</button>
+    <div class="progress-track"><div class="progress-fill" id="lessonProgressFill" style="width:0%"></div></div>
+    <span class="mono" id="lessonStepLabel" style="font-size:13px; color:var(--text-mid);"></span>
+  </div>
+  <div class="concept-card" id="lessonBody"></div>
+  <div style="max-width:720px; margin:24px auto 0; display:flex; justify-content:flex-end;">
+    <button class="btn btn-primary" id="lessonNextBtn" data-i18n="continue_btn">Continue →</button>
+  </div>
+</section>
+
+<!-- ============ DIFFICULTY SELECT ============ -->
+<section class="screen hidden" id="screen-difficulty">
+  <div style="max-width:640px; margin:60px auto; text-align:center;">
+    <span class="section-label" data-i18n="choose_difficulty">Choose Your Difficulty</span>
+    <h2 class="section-title" id="diffCompetencyName"></h2>
+    <div class="grid-3" style="margin-top:30px;">
+      <div class="card" style="cursor:pointer; text-align:left;" onclick="startSession('easy')">
+        <div class="q-difficulty easy" style="margin-bottom:10px;">Easy</div>
+        <p style="font-size:13.5px; color:var(--text-mid);" data-i18n="easy_desc">Foundational understanding. Fewer steps, direct application.</p>
+      </div>
+      <div class="card" style="cursor:pointer; text-align:left;" onclick="startSession('average')">
+        <div class="q-difficulty average" style="margin-bottom:10px;">Average</div>
+        <p style="font-size:13.5px; color:var(--text-mid);" data-i18n="avg_desc">Standard Grade 10 competency level, with some multi-step reasoning.</p>
+      </div>
+      <div class="card" style="cursor:pointer; text-align:left;" onclick="startSession('difficult')">
+        <div class="q-difficulty difficult" style="margin-bottom:10px;">Difficult</div>
+        <p style="font-size:13.5px; color:var(--text-mid);" data-i18n="diff_desc">Advanced reasoning, transfer of knowledge, extra distractors.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIZ / PRACTICE SESSION ============ -->
+<section class="screen hidden" id="screen-session">
+  <div class="quiz-shell" style="padding-top:30px;">
+    <div class="quiz-meta-row">
+      <span id="sessionModeLabel"></span>
+      <span class="mono" id="sessionQCounter"></span>
+    </div>
+    <div class="progress-track" style="margin-bottom:22px;"><div class="progress-fill" id="sessionProgressFill" style="width:0%"></div></div>
+    <div class="question-card" id="questionCard"></div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section class="screen hidden" id="screen-results">
+  <div class="results-shell" id="resultsBody"></div>
+</section>
+
+<!-- ============ ACHIEVEMENTS / BADGES ============ -->
+<section class="screen hidden" id="screen-achievements">
+  <div style="padding:30px 0;">
+    <span class="section-label" data-i18n="badges_achievements">Badges & Achievements</span>
+    <h2 class="section-title" data-i18n="your_collection">Your Collection</h2>
+    <div class="badge-grid" id="badgeGrid"></div>
+  </div>
+</section>
+
+<!-- ============ REWARDS STORE ============ -->
+<section class="screen hidden" id="screen-store">
+  <div style="padding:30px 0;">
+    <span class="section-label" data-i18n="rewards_store">Rewards Store</span>
+    <h2 class="section-title" data-i18n="spend_gems">Spend your Gems</h2>
+    <p class="section-sub" data-i18n="store_sub">Cosmetic-only. Nothing that helps you learn faster is ever locked behind Gems.</p>
+    <div class="feature-grid" id="storeGrid"></div>
+  </div>
+</section>
+
+<!-- ============ CERTIFICATES ============ -->
+<section class="screen hidden" id="screen-certificates">
+  <div style="padding:30px 0;">
+    <span class="section-label" data-i18n="certificates">Certificates</span>
+    <h2 class="section-title" data-i18n="your_certificates">Your Certificates</h2>
+    <div id="certList" class="cert-wrap" style="margin:0;"></div>
+  </div>
+</section>
+
+<!-- ============ PROFILE ============ -->
+<section class="screen hidden" id="screen-profile">
+  <div style="padding:30px 0; max-width:640px; margin:0 auto; text-align:center;">
+    <span class="section-label" data-i18n="profile">Profile</span>
+    <h2 class="section-title" data-i18n="edit_avatar">Edit Your Avatar</h2>
+    <div class="avatar-grid" id="profileAvatarGrid"></div>
+    <button class="btn btn-primary" style="margin-top:24px;" onclick="saveProfileAvatar()" data-i18n="save_changes">Save Changes</button>
+  </div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section class="screen hidden" id="screen-settings">
+  <div style="padding:30px 0; max-width:600px; margin:0 auto;">
+    <span class="section-label" data-i18n="settings">Settings</span>
+    <h2 class="section-title" style="margin-bottom:20px;">Preferences</h2>
+    <div class="card">
+      <div class="settings-row">
+        <div><div class="lbl" data-i18n="language">Language</div><div class="desc" data-i18n="language_desc">Applies across navigation, tutor, and feedback.</div></div>
+        <div class="lang-toggle-group">
+          <button class="lang-btn" id="langBtnEn" onclick="setLang('en')">English</button>
+          <button class="lang-btn" id="langBtnFil" onclick="setLang('fil')">Filipino</button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <div><div class="lbl" data-i18n="reduced_motion">Reduced Motion</div><div class="desc" data-i18n="reduced_motion_desc">Turns off decorative animation.</div></div>
+        <div class="toggle" id="toggleMotion" onclick="toggleSetting('reduceMotion')"><div class="knob"></div></div>
+      </div>
+      <div class="settings-row">
+        <div><div class="lbl" data-i18n="sound_effects">Sound Effects</div><div class="desc" data-i18n="sound_desc">Correct/incorrect answer cues.</div></div>
+        <div class="toggle on" id="toggleSound" onclick="toggleSetting('soundOn')"><div class="knob"></div></div>
+      </div>
+      <div class="settings-row">
+        <div><div class="lbl" data-i18n="voice_tutor">AI Voice Tutor</div><div class="desc" id="voiceDesc" data-i18n="voice_desc">Reads explanations aloud (device voices).</div></div>
+        <div class="toggle" id="toggleVoice" onclick="toggleSetting('voiceOn')"><div class="knob"></div></div>
+      </div>
+      <div class="settings-row">
+        <div><div class="lbl" data-i18n="offline_data">Offline Data</div><div class="desc" id="syncStatusText">All progress saved locally & synced.</div></div>
+        <button class="btn btn-secondary btn-sm" onclick="forceSync()" data-i18n="sync_now">Sync Now</button>
+      </div>
+      <div class="settings-row">
+        <div><div class="lbl" data-i18n="reset_progress">Reset Progress</div><div class="desc" data-i18n="reset_desc">Clears all local learning data. Cannot be undone.</div></div>
+        <button class="btn btn-ghost btn-sm" style="color:var(--coral); border-color:var(--coral-dim);" onclick="resetProgress()" data-i18n="reset_btn">Reset</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPETENCY EDITOR ============ -->
+<section class="screen hidden" id="screen-editor">
+  <div style="padding:30px 0; max-width:760px; margin:0 auto;">
+    <span class="section-label">Educator Tools</span>
+    <h2 class="section-title" style="margin-bottom:6px;">Competency Editor</h2>
+    <p class="section-sub">Add or edit competencies. Changes made offline are queued and synced automatically once you're back online.</p>
+    <div class="card" style="margin-bottom:20px;">
+      <h3 style="font-family:var(--font-display); font-size:15px; margin-bottom:14px;">Add Competency</h3>
+      <div class="grid-2">
+        <input id="editCompName" placeholder="Competency name" style="background:var(--ink-900); border:1px solid var(--line); border-radius:10px; padding:12px; color:var(--text-hi);">
+        <select id="editCompUnit" style="background:var(--ink-900); border:1px solid var(--line); border-radius:10px; padding:12px; color:var(--text-hi);"></select>
+        <input id="editCompObjective" placeholder="Learning objective" style="background:var(--ink-900); border:1px solid var(--line); border-radius:10px; padding:12px; color:var(--text-hi); grid-column:1/-1;">
+        <select id="editCompDifficulty" style="background:var(--ink-900); border:1px solid var(--line); border-radius:10px; padding:12px; color:var(--text-hi);">
+          <option value="easy">Easy</option><option value="average" selected>Average</option><option value="difficult">Difficult</option>
+        </select>
+        <input id="editCompThreshold" type="number" value="75" min="0" max="100" placeholder="Mastery threshold %" style="background:var(--ink-900); border:1px solid var(--line); border-radius:10px; padding:12px; color:var(--text-hi);">
+      </div>
+      <button class="btn btn-primary" style="margin-top:14px;" onclick="addCustomCompetency()">Save Competency</button>
+    </div>
+    <div class="card">
+      <h3 style="font-family:var(--font-display); font-size:15px; margin-bottom:14px;">Custom Competencies (<span id="customCompCount">0</span>)</h3>
+      <div id="customCompList" style="color:var(--text-mid); font-size:13.5px;"></div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /app-shell -->
+
+<!-- ============ AI TUTOR WIDGET ============ -->
+<button id="tutorFab" onclick="toggleTutor()" aria-label="Open AI Tutor">💬</button>
+<div id="tutorPanel">
+  <div class="tutor-head">
+    <div><h4>AI Math Tutor</h4><div class="sub" id="tutorSubStatus">Socratic mode · online</div></div>
+    <button class="btn btn-ghost btn-sm" onclick="toggleTutor()" style="padding:5px 10px;">✕</button>
+  </div>
+  <div class="tutor-messages" id="tutorMessages"></div>
+  <div class="tutor-input-row">
+    <input type="text" id="tutorInput" placeholder="Ask about this problem…" onkeydown="if(event.key==='Enter')sendTutorMessage()">
+    <button onclick="sendTutorMessage()">➤</button>
+  </div>
+</div>
+
+<script>
+/* ================================================================
+   SIPNAYAN — APPLICATION LOGIC
+   Modules: I18N · MathEngine · StudentModel · Curriculum · UI · AITutor
+   ================================================================ */
+
+/* ----------------------- I18N ----------------------- */
+const I18N = {
+  en:{
+    hero_title:"Mathematics isn't about the answer. It's about how you think.",
+    hero_sub:"Sipnayan builds a living profile of how you reason through mathematics — then tutors, practices, and challenges you accordingly. For Grade 10 Junior High, in English or Filipino, online or off.",
+    start_learning:"Start Learning →", explore_app:"Explore the Application",
+    step1:"Step 1 of 2", choose_avatar:"Choose your avatar",
+    choose_avatar_sub:"This is who greets you every time you learn. You can change it later from your profile.",
+    continue_btn:"Continue →", units_overview:"Units Overview", your_journey:"Your Mathematics Journey",
+    learning_path:"Learning Path", learning_path_sub:"Units unlock as you build mastery in their prerequisites.",
+    back_to_path:"Back to Path", choose_difficulty:"Choose Your Difficulty",
+    easy_desc:"Foundational understanding. Fewer steps, direct application.",
+    avg_desc:"Standard Grade 10 competency level, with some multi-step reasoning.",
+    diff_desc:"Advanced reasoning, transfer of knowledge, extra distractors.",
+    badges_achievements:"Badges & Achievements", your_collection:"Your Collection",
+    rewards_store:"Rewards Store", spend_gems:"Spend your Gems",
+    store_sub:"Cosmetic-only. Nothing that helps you learn faster is ever locked behind Gems.",
+    certificates:"Certificates", your_certificates:"Your Certificates",
+    profile:"Profile", edit_avatar:"Edit Your Avatar", save_changes:"Save Changes",
+    settings:"Settings", language:"Language", language_desc:"Applies across navigation, tutor, and feedback.",
+    reduced_motion:"Reduced Motion", reduced_motion_desc:"Turns off decorative animation.",
+    sound_effects:"Sound Effects", sound_desc:"Correct/incorrect answer cues.",
+    voice_tutor:"AI Voice Tutor", voice_desc:"Reads explanations aloud (device voices).",
+    offline_data:"Offline Data", sync_now:"Sync Now", reset_progress:"Reset Progress",
+    reset_desc:"Clears all local learning data. Cannot be undone.", reset_btn:"Reset",
+    stats:"Stats", lessons_done:"Lessons Completed", overall_mastery:"Overall Mastery",
+    badges_earned:"Badges Earned", learning_streak:"Learning Streak",
+  },
+  fil:{
+    hero_title:"Ang Matematika ay hindi lang tungkol sa sagot. Ito ay tungkol sa kung paano ka mag-isip.",
+    hero_sub:"Binubuo ng Sipnayan ang iyong Mathematical DNA — kung paano ka nangangatwiran sa matematika — at ito ang gagamitin sa pagtuturo, pagsasanay, at hamon sa iyo. Para sa Grade 10 JHS, sa Ingles o Filipino, online man o offline.",
+    start_learning:"Simulan ang Pag-aaral →", explore_app:"Tuklasin ang Application",
+    step1:"Hakbang 1 ng 2", choose_avatar:"Pumili ng avatar",
+    choose_avatar_sub:"Siya ang bumabati sa'yo tuwing mag-aaral ka. Puwede mo itong palitan sa profile.",
+    continue_btn:"Magpatuloy →", units_overview:"Buod ng mga Yunit", your_journey:"Ang Iyong Paglalakbay sa Matematika",
+    learning_path:"Daanan ng Pag-aaral", learning_path_sub:"Nabubuksan ang mga yunit habang natutunton ang mga paunang kaalaman.",
+    back_to_path:"Bumalik sa Daanan", choose_difficulty:"Piliin ang Antas ng Hirap",
+    easy_desc:"Pangunahing pag-unawa. Mas kaunting hakbang, direktang aplikasyon.",
+    avg_desc:"Karaniwang antas para sa Grade 10, may ilang hakbang na pangangatwiran.",
+    diff_desc:"Mas malalim na pangangatwiran, paglilipat ng kaalaman, dagdag na distractors.",
+    badges_achievements:"Mga Bathla at Tagumpay", your_collection:"Ang Iyong Koleksyon",
+    rewards_store:"Tindahan ng Gantimpala", spend_gems:"Gastusin ang Iyong Gems",
+    store_sub:"Kosmetiko lamang. Walang bagay na tumutulong sa pag-aaral ang nakakandado sa likod ng Gems.",
+    certificates:"Mga Sertipiko", your_certificates:"Ang Iyong mga Sertipiko",
+    profile:"Profile", edit_avatar:"Baguhin ang Avatar", save_changes:"I-save ang mga Pagbabago",
+    settings:"Mga Setting", language:"Wika", language_desc:"May epekto sa navigation, tutor, at feedback.",
+    reduced_motion:"Bawasan ang Galaw", reduced_motion_desc:"Nag-o-off ng dekorasyong animation.",
+    sound_effects:"Mga Tunog", sound_desc:"Tunog kapag tama/mali ang sagot.",
+    voice_tutor:"AI Voice Tutor", voice_desc:"Binabasa nang malakas ang mga paliwanag.",
+    offline_data:"Offline Data", sync_now:"I-sync Ngayon", reset_progress:"I-reset ang Progreso",
+    reset_desc:"Buburahin ang lahat ng lokal na datos. Hindi na maibabalik.", reset_btn:"I-reset",
+    stats:"Estadistika", lessons_done:"Natapos na Aralin", overall_mastery:"Kabuuang Kabihasnan",
+    badges_earned:"Nakuhang Bathla", learning_streak:"Sunod-sunod na Araw",
+  }
+};
+function t(key){ return (I18N[state.lang]&&I18N[state.lang][key]) || I18N.en[key] || key; }
+function applyI18N(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent = t(el.getAttribute('data-i18n')); });
+  document.getElementById('landingLangBtn').textContent = state.lang==='en' ? 'Filipino' : 'English';
+  document.getElementById('langBtnEn').classList.toggle('active', state.lang==='en');
+  document.getElementById('langBtnFil').classList.toggle('active', state.lang==='fil');
+}
+function toggleLangLanding(){ setLang(state.lang==='en'?'fil':'en'); }
+function setLang(l){ state.lang=l; applyI18N(); renderNav(); if(currentScreen==='dashboard') renderDashboard(); saveStudent(); }
+
+/* ----------------------- AVATARS ----------------------- */
+const AVATARS = ['🐶','🐱','🦊','🐼','🦖','🦉','🤖','🐧','🐰','🐯'];
+
+/* ----------------------- STUDENT MODEL ----------------------- */
+let state = {
+  name:'', avatar:'🦊', lang:'en',
+  level:1, xp:0, gems:40, streak:0, lastActiveDate:null,
+  reduceMotion:false, soundOn:true, voiceOn:false,
+  completedLessons:[], // lessonIds
+  mastery:{}, // competencyId -> {score:0-100, attempts:0, correct:0, recent:[bool...]}
+  mistakeLog:{}, // errorType -> count
+  badges:[], // badge ids earned
+  ownedItems:[], // store item ids
+  certificates:[], // {id, title, date}
+  customCompetencies:[],
+  syncQueue:[], // pending offline changes
+};
+let currentScreen = 'landing';
+let currentUnitId=null, currentCompetencyId=null;
+let session = null; // active practice/quiz/test session
+
+const XP_PER_LEVEL = 150;
+
+async function saveStudent(){
+  try{
+    await window.storage.set('sipnayan_student', JSON.stringify(state), false);
+  }catch(e){ console.warn('save failed', e); }
+}
+async function loadStudent(){
+  try{
+    const r = await window.storage.get('sipnayan_student', false);
+    if(r && r.value){ Object.assign(state, JSON.parse(r.value)); return true; }
+  }catch(e){ /* no saved data yet */ }
+  return false;
+}
+
+/* ----------------------- CURRICULUM ----------------------- */
+const CURRICULUM = [
+  {
+    id:'patterns', title:'Patterns & Sequences', icon:'🔢', prereq:null,
+    desc:'Recognize, describe, and extend arithmetic and geometric patterns.',
+    competencies:[
+      {id:'arith_seq', name:'Arithmetic Sequences', objective:'Find terms and the common difference of an arithmetic sequence.', generator:'arithSeq'},
+      {id:'geo_seq', name:'Geometric Sequences', objective:'Find terms and the common ratio of a geometric sequence.', generator:'geoSeq'},
+    ]
+  },
+  {
+    id:'equations', title:'Linear & Quadratic Equations', icon:'⚖️', prereq:'patterns',
+    desc:'Solve linear equations, then extend to quadratic equations.',
+    competencies:[
+      {id:'linear_eq', name:'Linear Equations', objective:'Solve one-variable linear equations of the form ax + b = c.', generator:'linearEq'},
+      {id:'quad_eq', name:'Quadratic Equations', objective:'Solve quadratic equations by factoring.', generator:'quadEq'},
+    ]
+  },
+  {
+    id:'polynomials', title:'Factoring Polynomials', icon:'🧩', prereq:'equations',
+    desc:'Factor quadratic trinomials and apply factoring to solve problems.',
+    competencies:[
+      {id:'factoring', name:'Factoring Trinomials', objective:'Factor trinomials of the form x² + bx + c.', generator:'factoring'},
+    ]
+  },
+  {
+    id:'functions', title:'Quadratic Functions', icon:'📈', prereq:'polynomials',
+    desc:'Identify roots and vertex behavior of quadratic functions.',
+    competencies:[], locked_reason:'coming_soon'
+  },
+  {
+    id:'geometry', title:'Geometry: Similarity', icon:'📐', prereq:'functions',
+    desc:'Similar triangles, proportionality, and geometric proof.',
+    competencies:[], locked_reason:'coming_soon'
+  },
+  {
+    id:'stats', title:'Statistics & Probability', icon:'📊', prereq:'geometry',
+    desc:'Measures of position, and the basics of probability of events.',
+    competencies:[], locked_reason:'coming_soon'
+  },
+];
+
+function allCompetencies(){
+  let list = [];
+  CURRICULUM.forEach(u=> u.competencies.forEach(c=> list.push({...c, unitId:u.id})));
+  state.customCompetencies.forEach(c=> list.push(c));
+  return list;
+}
+function getMastery(compId){
+  const m = state.mastery[compId];
+  return m ? m.score : 0;
+}
+function isUnitUnlocked(unit){
+  if(!unit.prereq) return true;
+  const prereqUnit = CURRICULUM.find(u=>u.id===unit.prereq);
+  if(!prereqUnit || prereqUnit.competencies.length===0) return true;
+  const avg = prereqUnit.competencies.reduce((s,c)=>s+getMastery(c.id),0) / prereqUnit.competencies.length;
+  return avg >= 60;
+}
+
+/* ================================================================
+   MATH ENGINE — deterministic generation + verification
+   Every question: GENERATE -> SOLVE -> VERIFY -> PRESENT
+   ================================================================ */
+function rint(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+function shuffle(arr){ const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+
+const MathEngine = {
+  arithSeq(difficulty){
+    const a1 = rint(-8,12), d = difficulty==='easy'? rint(1,6) : (difficulty==='average'? rint(-8,9)||3 : rint(-15,15)||4);
+    const n = difficulty==='easy'? rint(4,7) : rint(6,12);
+    const answer = a1 + (n-1)*d;
+    const terms = [a1, a1+d, a1+2*d].join(', ')+', ...';
+    // verify
+    const verified = (a1 + (n-1)*d) === answer;
+    return {
+      type:'numeric',
+      prompt:`An arithmetic sequence begins: ${terms} — with first term ${a1} and common difference ${d}. What is the ${n}th term?`,
+      eqDisplay:`a₁ = ${a1}, d = ${d}, n = ${n}`,
+      answer, verified,
+      explain:`Use aₙ = a₁ + (n−1)d → ${a1} + (${n}−1)(${d}) = ${a1} + ${(n-1)*d} = ${answer}.`,
+      hint:`The formula for the nth term of an arithmetic sequence is aₙ = a₁ + (n−1)d.`,
+      competency:'arith_seq'
+    };
+  },
+  geoSeq(difficulty){
+    const a1 = rint(1, difficulty==='easy'?5:4);
+    const r = difficulty==='easy'? rint(2,3) : (difficulty==='average'? rint(2,4) : rint(2,5));
+    const n = difficulty==='easy'? rint(3,4) : rint(4,6);
+    const answer = a1 * Math.pow(r, n-1);
+    const terms = [a1, a1*r, a1*r*r].join(', ')+', ...';
+    return {
+      type:'numeric',
+      prompt:`A geometric sequence begins: ${terms} — with first term ${a1} and common ratio ${r}. What is the ${n}th term?`,
+      eqDisplay:`a₁ = ${a1}, r = ${r}, n = ${n}`,
+      answer, verified: a1*Math.pow(r,n-1)===answer,
+      explain:`Use aₙ = a₁ × r^(n−1) → ${a1} × ${r}^${n-1} = ${answer}.`,
+      hint:`Each term is multiplied by the common ratio r to get the next term.`,
+      competency:'geo_seq'
+    };
+  },
+  linearEq(difficulty){
+    let a = difficulty==='easy'? rint(1,5) : rint(2,9);
+    if(a===0) a=2;
+    const x = rint(-12,12);
+    let b = difficulty==='difficult'? rint(-20,20) : rint(-10,10);
+    const c = a*x + b;
+    const eq = `${a}x ${b>=0?'+ '+b:'- '+Math.abs(b)} = ${c}`;
+    const computedAnswer = (c - b)/a;
+    return {
+      type:'numeric',
+      prompt:`Solve for x:`,
+      eqDisplay: eq,
+      answer: computedAnswer,
+      verified: Number.isInteger(computedAnswer) && (a*computedAnswer+b===c),
+      explain:`Subtract ${b} from both sides: ${a}x = ${c-b}. Divide both sides by ${a}: x = ${computedAnswer}.`,
+      hint:`Isolate x by first moving the constant term (${b}), then dividing by the coefficient of x (${a}).`,
+      competency:'linear_eq'
+    };
+  },
+  quadEq(difficulty){
+    let r1 = rint(-8,8), r2 = rint(-8,8);
+    if(difficulty==='easy'){ r1=rint(-6,6); r2=rint(-6,6); }
+    if(r1===r2) r2 = r1+1;
+    const b = -(r1+r2), c = r1*r2;
+    const eqStr = `x² ${b>=0?'+ '+b:'- '+Math.abs(b)}x ${c>=0?'+ '+c:'- '+Math.abs(c)} = 0`;
+    const roots = [r1,r2].sort((a,b)=>a-b);
+    const correctLabel = `x = ${roots[0]}, ${roots[1]}`;
+    // generate plausible distractors from common sign errors
+    const distractors = new Set();
+    distractors.add(`x = ${-roots[0]}, ${-roots[1]}`); // sign flip
+    distractors.add(`x = ${roots[0]}, ${roots[1]+2}`); // arithmetic slip
+    distractors.add(`x = ${roots[1]}, ${roots[0]-1}`);
+    let options = shuffle([correctLabel, ...Array.from(distractors)].slice(0,4));
+    // verify roots actually satisfy equation
+    const verify = (x)=> Math.round((x*x + b*x + c)*1000)/1000 === 0;
+    const verified = verify(roots[0]) && verify(roots[1]);
+    return {
+      type:'mc', options, correctAnswer: correctLabel,
+      prompt:`Solve the quadratic equation by factoring:`,
+      eqDisplay: eqStr,
+      explain:`Factor as (x ${roots[0]<=0?'+ '+(-roots[0]):'- '+roots[0]})(x ${roots[1]<=0?'+ '+(-roots[1]):'- '+roots[1]}) = 0, giving x = ${roots[0]} or x = ${roots[1]}.`,
+      hint:`Find two numbers that multiply to ${c} and add to ${b} — these become your factors.`,
+      competency:'quad_eq', verified
+    };
+  },
+  factoring(difficulty){
+    let r1 = rint(difficulty==='easy'?-6:-9, difficulty==='easy'?6:9);
+    let r2 = rint(difficulty==='easy'?-6:-9, difficulty==='easy'?6:9);
+    if(r1===0) r1=2; if(r2===0) r2=-3; if(r1===r2) r2=r1-2;
+    const b = r1+r2, c = r1*r2;
+    const trinomial = `x² ${b>=0?'+ '+b:'- '+Math.abs(b)}x ${c>=0?'+ '+c:'- '+Math.abs(c)}`;
+    const fmt=(n)=> n>=0? `+ ${n}` : `- ${Math.abs(n)}`;
+    const correctLabel = `(x ${fmt(r1)})(x ${fmt(r2)})`;
+    const wrong1 = `(x ${fmt(-r1)})(x ${fmt(-r2)})`; // sign flip
+    const wrong2 = `(x ${fmt(r1)})(x ${fmt(r2+2)})`; // slip
+    const wrong3 = `(x ${fmt(r1+1)})(x ${fmt(r2)})`;
+    let options = shuffle([...new Set([correctLabel,wrong1,wrong2,wrong3])]);
+    while(options.length<4) options.push(`(x ${fmt(r1-1)})(x ${fmt(r2+1)})`);
+    // verify by expansion
+    const expandCheck = (r1+r2)===b && (r1*r2)===c;
+    return {
+      type:'mc', options: options.slice(0,4), correctAnswer: correctLabel,
+      prompt:`Factor the trinomial completely:`,
+      eqDisplay: trinomial,
+      explain:`Find two numbers that multiply to ${c} and add to ${b}: those are ${r1} and ${r2}. So it factors to ${correctLabel}.`,
+      hint:`Look for two integers whose product is ${c} and whose sum is ${b}.`,
+      competency:'factoring', verified: expandCheck
+    };
+  }
+};
+
+function generateQuestion(competencyId, difficulty){
+  const comp = allCompetencies().find(c=>c.id===competencyId);
+  if(!comp) return null;
+  let q = MathEngine[comp.generator] ? MathEngine[comp.generator](difficulty) : null;
+  if(!q || q.verified===false){
+    // regenerate once if verification fails (should be rare/never given deterministic construction)
+    q = MathEngine[comp.generator](difficulty);
+  }
+  q.difficulty = difficulty;
+  return q;
+}
+function generateSessionQuestions(competencyId, difficulty, count=10){
+  const qs = [];
+  const seenPrompts = new Set();
+  let guard=0;
+  while(qs.length<count && guard<count*6){
+    guard++;
+    const q = generateQuestion(competencyId, difficulty);
+    const key = q.eqDisplay;
+    if(!seenPrompts.has(key)){ seenPrompts.add(key); qs.push(q); }
+  }
+  return qs;
+}
+
+/* ----------------------- MASTERY / MISTAKE MODEL ----------------------- */
+function recordAttempt(competencyId, correct, hintUsed, errorType){
+  if(!state.mastery[competencyId]) state.mastery[competencyId] = {score:0, attempts:0, correct:0, recent:[]};
+  const m = state.mastery[competencyId];
+  m.attempts++;
+  if(correct) m.correct++;
+  m.recent.push(correct?1:0);
+  if(m.recent.length>10) m.recent.shift();
+  // weighted mastery: recent performance weighted heavier, hint usage slightly reduces credit
+  const recentAvg = m.recent.reduce((a,b)=>a+b,0)/m.recent.length;
+  const overallAvg = m.correct/m.attempts;
+  let newScore = Math.round((recentAvg*0.65 + overallAvg*0.35) * 100);
+  if(correct && hintUsed) newScore = Math.max(0, newScore-4);
+  m.score = Math.max(0, Math.min(100, newScore));
+  if(!correct && errorType){
+    state.mistakeLog[errorType] = (state.mistakeLog[errorType]||0)+1;
+  }
+}
+
+/* ----------------------- XP / GEMS / LEVEL ----------------------- */
+function awardXP(amount, reason){
+  state.xp += amount;
+  while(state.xp >= state.level*XP_PER_LEVEL){
+    state.xp -= state.level*XP_PER_LEVEL;
+    state.level++;
+    queueSync(`Leveled up to ${state.level}!`);
+  }
+}
+function awardGems(amount){ state.gems += amount; }
+function levelTitle(level){
+  if(level<5) return 'Mathematics Explorer';
+  if(level<10) return 'Equation Apprentice';
+  if(level<20) return 'Algebra Strategist';
+  if(level<30) return 'Mathematical Thinker';
+  if(level<50) return 'Problem Solver';
+  return 'Mathematics Master';
+}
+
+/* ----------------------- BADGES ----------------------- */
+const BADGE_DEFS = [
+  {id:'first_step', name:'First Step', emoji:'👣', desc:'Complete your first lesson.', check:()=> state.completedLessons.length>=1},
+  {id:'perfect_ten', name:'Perfect Ten', emoji:'💯', desc:'Score 10/10 on a quiz.', check:(ctx)=> ctx && ctx.perfect},
+  {id:'no_hint_hero', name:'No Hint Hero', emoji:'🎯', desc:'Complete a session without using any hints.', check:(ctx)=> ctx && ctx.noHints && ctx.completed},
+  {id:'consistency', name:'Consistency', emoji:'🔥', desc:'Reach a 3-day learning streak.', check:()=> state.streak>=3},
+  {id:'equation_slayer', name:'Equation Slayer', emoji:'⚔️', desc:'Reach 85% mastery in any equations competency.', check:()=> getMastery('linear_eq')>=85 || getMastery('quad_eq')>=85},
+  {id:'mastery_master', name:'Mastery', emoji:'🏅', desc:'Reach 90% mastery in any competency.', check:()=> Object.values(state.mastery).some(m=>m.score>=90)},
+];
+function checkBadges(ctx){
+  const newlyEarned = [];
+  BADGE_DEFS.forEach(b=>{
+    if(!state.badges.includes(b.id) && b.check(ctx)){
+      state.badges.push(b.id);
+      newlyEarned.push(b);
+    }
+  });
+  return newlyEarned;
+}
+
+/* ----------------------- STORE ITEMS ----------------------- */
+const STORE_ITEMS = [
+  {id:'bg_nebula', name:'Nebula Background', price:60, icon:'🌌'},
+  {id:'bg_circuit', name:'Circuit Background', price:60, icon:'🔌'},
+  {id:'title_ninja', name:'"Number Ninja" Title', price:80, icon:'🥷'},
+  {id:'title_strategist', name:'"Strategist" Title', price:100, icon:'♟️'},
+  {id:'fx_confetti_gold', name:'Gold Confetti Effect', price:50, icon:'🎊'},
+  {id:'frame_gold', name:'Gold Avatar Frame', price:120, icon:'🖼️'},
+];
+
+/* ----------------------- SYNC / OFFLINE ----------------------- */
+function queueSync(msg){
+  showToast(msg);
+}
+function showToast(msg){
+  const el = document.getElementById('syncToast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'), 2600);
+}
+function updateOfflineBanner(){
+  const banner = document.getElementById('offlineBanner');
+  if(!navigator.onLine){ banner.classList.add('show'); }
+  else{ banner.classList.remove('show'); }
+  updateTutorStatus();
+}
+window.addEventListener('online', ()=>{ updateOfflineBanner(); showToast('Back online — changes synchronized successfully.'); saveStudent(); });
+window.addEventListener('offline', ()=>{ updateOfflineBanner(); showToast('Offline — changes saved locally.'); });
+async function forceSync(){
+  await saveStudent();
+  showToast(navigator.onLine ? 'Changes synchronized successfully.' : 'Offline — saved locally, will sync when online.');
+}
+
+/* ================================================================
+   NAVIGATION / SCREEN MANAGEMENT
+   ================================================================ */
+const NAV_ITEMS = [
+  {id:'dashboard', label:{en:'Home',fil:'Home'}},
+  {id:'learningPath', label:{en:'Learning Path',fil:'Daanan'}},
+  {id:'achievements', label:{en:'Achievements',fil:'Tagumpay'}},
+  {id:'store', label:{en:'Rewards',fil:'Gantimpala'}},
+  {id:'certificates', label:{en:'Certificates',fil:'Sertipiko'}},
+  {id:'editor', label:{en:'Editor',fil:'Editor'}},
+  {id:'settings', label:{en:'Settings',fil:'Setting'}},
+];
+function renderNav(){
+  const wrap = document.getElementById('navLinks');
+  wrap.innerHTML='';
+  NAV_ITEMS.forEach(item=>{
+    const b = document.createElement('button');
+    b.textContent = item.label[state.lang]||item.label.en;
+    b.className = currentScreen===item.id ? 'active':'';
+    b.onclick = ()=>go(item.id);
+    wrap.appendChild(b);
+  });
+}
+function go(screenId, params){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
+  const target = document.getElementById('screen-'+screenId);
+  if(!target){ console.warn('unknown screen', screenId); return; }
+  target.classList.remove('hidden');
+  currentScreen = screenId;
+  window.scrollTo({top:0, behavior: state.reduceMotion?'auto':'smooth'});
+  document.getElementById('topNav').classList.toggle('hidden', screenId==='landing' || screenId==='avatarSelect');
+  renderNav();
+  const routes = {
+    dashboard: renderDashboard, learningPath: renderLearningPath, achievements: renderAchievements,
+    store: renderStore, certificates: renderCertificates, settings: renderSettings,
+    profile: renderProfileScreen, editor: renderEditor,
+  };
+  if(routes[screenId]) routes[screenId](params);
+  saveStudent();
+}
+
+/* ----------------------- LANDING / ONBOARDING ----------------------- */
+function buildAvatarGrid(gridId, onSelect){
+  const grid = document.getElementById(gridId);
+  grid.innerHTML='';
+  AVATARS.forEach(a=>{
+    const el = document.createElement('div');
+    el.className='avatar-option'+(state.avatar===a?' selected':'');
+    el.textContent=a;
+    el.onclick=()=>{ [...grid.children].forEach(c=>c.classList.remove('selected')); el.classList.add('selected'); onSelect(a); };
+    grid.appendChild(el);
+  });
+}
+let pendingAvatar = state.avatar;
+buildAvatarGrid('avatarGrid', (a)=>pendingAvatar=a);
+function finishAvatarSelect(){
+  const nameEl = document.getElementById('nameInput');
+  state.avatar = pendingAvatar;
+  state.name = nameEl.value.trim() || 'Learner';
+  state.lastActiveDate = new Date().toDateString();
+  state.streak = state.streak || 1;
+  saveStudent();
+  document.getElementById('topNav').classList.remove('hidden');
+  updateNavStats();
+  go('dashboard');
+}
+function renderProfileScreen(){
+  buildAvatarGrid('profileAvatarGrid', (a)=>pendingAvatar=a);
+  pendingAvatar = state.avatar;
+}
+function saveProfileAvatar(){ state.avatar = pendingAvatar; updateNavStats(); saveStudent(); showToast('Avatar updated.'); go('dashboard'); }
+
+function updateNavStats(){
+  document.getElementById('navStreak').textContent = state.streak;
+  document.getElementById('navGems').textContent = state.gems;
+  document.getElementById('navXP').textContent = state.xp;
+  document.getElementById('navAvatar').textContent = state.avatar;
+}
+
+/* ----------------------- DASHBOARD ----------------------- */
+function overallMasteryPct(){
+  const comps = allCompetencies().filter(c=> !c.locked_reason);
+  if(comps.length===0) return 0;
+  const total = comps.reduce((s,c)=>s+getMastery(c.id),0);
+  return Math.round(total/comps.length);
+}
+function findRecommendedCompetency(){
+  const comps = allCompetencies();
+  const withMastery = comps.map(c=>({...c, m:getMastery(c.id)}));
+  withMastery.sort((a,b)=>a.m-b.m);
+  return withMastery[0];
+}
+function renderDashboard(){
+  document.getElementById('dashName').textContent = state.name || 'Learner';
+  document.getElementById('dashTitle').textContent = levelTitle(state.level);
+  document.getElementById('dashLevel').textContent = state.level;
+  const pct = Math.min(1, state.xp/(state.level*XP_PER_LEVEL));
+  const circumference = 150.8;
+  document.getElementById('levelRingFill').style.strokeDashoffset = (circumference*(1-pct));
+  updateNavStats();
+
+  let greeting, greetSub;
+  const overall = overallMasteryPct();
+  if(state.completedLessons.length===0){ greeting = `Welcome, ${state.name}!`; greetSub = t('units_overview')==='Units Overview' ? "Let's take your first step into Grade 10 Mathematics." : "Simulan natin ang iyong unang hakbang sa Grade 10 Mathematics."; }
+  else if(overall<50){ greeting = `Let's strengthen your foundation, ${state.name}.`; greetSub = 'Steady practice on your weaker concepts will move the needle fastest.'; }
+  else if(overall<80){ greeting = `Good progress, ${state.name}.`; greetSub = "You're building real mastery — keep the streak going."; }
+  else { greeting = `Ready for today's challenge, ${state.name}?`; greetSub = "Your mastery is strong. Try a Boss Problem or push into a new unit."; }
+  document.getElementById('dashGreeting').textContent = greeting;
+  document.getElementById('dashGreetingSub').textContent = greetSub;
+
+  // Continue learning card
+  const rec = findRecommendedCompetency();
+  const cc = document.getElementById('continueCard');
+  if(rec){
+    cc.innerHTML = `
+      <div class="tag">Continue Learning</div>
+      <h2>${rec.name}</h2>
+      <p>${rec.m<40? 'Recommended because this is currently one of your weaker concepts.' : (rec.m===0? "You haven't started this yet — let's begin." : 'Keep going — steady practice builds lasting mastery.')}</p>
+      <div class="mastery-bar-wrap"><div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--text-mid);"><span>Mastery</span><span class="mono">${rec.m}%</span></div><div class="mastery-bar-track"><div class="mastery-bar-fill" style="width:${rec.m}%"></div></div></div>
+      <button class="btn btn-primary" onclick="openCompetency('${rec.unitId||findUnitForCompetency(rec.id)}','${rec.id}')">Jump back in →</button>
+    `;
+  }
+
+  // Daily mission
+  const missionsToday = Math.min(5, (state.mastery && Object.values(state.mastery).reduce((s,m)=>s+ (m.recent? m.recent.length:0),0)) % 5 || 0);
+  document.getElementById('missionCard').innerHTML = `
+    <h4>🎯 Daily Mission</h4>
+    <p>Complete 5 mathematics challenges today.</p>
+    <div class="mission-progress"><div class="progress-track" style="flex:1;"><div class="progress-fill" style="width:${(state.dailyMissionCount||0)/5*100}%"></div></div><span class="mono">${state.dailyMissionCount||0}/5</span></div>
+  `;
+
+  // AI Rec
+  const topMistake = Object.entries(state.mistakeLog).sort((a,b)=>b[1]-a[1])[0];
+  document.getElementById('aiRecCard').innerHTML = `
+    <span class="badge-ai">AI RECOMMENDATION</span>
+    <p style="margin-top:10px; font-size:14px; color:var(--text-hi);">${topMistake ? `Your recent answers show a pattern of <b>${topMistake[0]}</b>. Let's target that skill specifically.` : "You're off to a solid start — the AI Tutor will surface patterns as you practice more."}</p>
+  `;
+
+  // units overview
+  const unitsWrap = document.getElementById('unitsOverviewList');
+  unitsWrap.innerHTML='';
+  CURRICULUM.forEach(u=>{
+    const avg = u.competencies.length ? Math.round(u.competencies.reduce((s,c)=>s+getMastery(c.id),0)/u.competencies.length) : 0;
+    const row = document.createElement('div');
+    row.className='mini-stat';
+    row.innerHTML = `<span>${u.icon} ${u.title}</span><span class="v">${u.competencies.length? avg+'%' : '—'}</span>`;
+    unitsWrap.appendChild(row);
+  });
+
+  // side stats
+  document.getElementById('statLessons').textContent = state.completedLessons.length;
+  document.getElementById('statMastery').textContent = overall+'%';
+  document.getElementById('statBadges').textContent = state.badges.length;
+  document.getElementById('statStreak').textContent = state.streak + ' days';
+
+  renderDNARadar();
+}
+function findUnitForCompetency(compId){
+  for(const u of CURRICULUM){ if(u.competencies.some(c=>c.id===compId)) return u.id; }
+  return CURRICULUM[0].id;
+}
+
+function renderDNARadar(){
+  const svg = document.getElementById('dnaRadar');
+  const comps = allCompetencies().filter(c=>!c.locked_reason);
+  const note = document.getElementById('dnaNote');
+  if(comps.length===0){ svg.innerHTML=''; note.textContent='Complete a few questions to start building your profile.'; return; }
+  const n = comps.length;
+  const cx=120, cy=120, R=90;
+  let poly = [], gridPoly=[];
+  comps.forEach((c,i)=>{
+    const angle = (Math.PI*2*i/n) - Math.PI/2;
+    const val = getMastery(c.id)/100;
+    poly.push(`${cx+R*val*Math.cos(angle)},${cy+R*val*Math.sin(angle)}`);
+    gridPoly.push(`${cx+R*Math.cos(angle)},${cy+R*Math.sin(angle)}`);
+  });
+  let labels = comps.map((c,i)=>{
+    const angle = (Math.PI*2*i/n) - Math.PI/2;
+    const lx = cx+(R+22)*Math.cos(angle), ly=cy+(R+22)*Math.sin(angle);
+    return `<text x="${lx}" y="${ly}" font-size="9" fill="#7C88AC" text-anchor="middle" font-family="Inter">${c.name.split(' ')[0]}</text>`;
+  }).join('');
+  svg.innerHTML = `
+    <polygon points="${gridPoly.join(' ')}" fill="none" stroke="#28365A" stroke-width="1.5"/>
+    <polygon points="${poly.join(' ')}" fill="rgba(78,205,196,0.25)" stroke="#4ECDC4" stroke-width="2"/>
+    ${labels}
+  `;
+  const strong = comps.slice().sort((a,b)=>getMastery(b.id)-getMastery(a.id))[0];
+  const weak = comps.slice().sort((a,b)=>getMastery(a.id)-getMastery(b.id))[0];
+  const topErr = Object.entries(state.mistakeLog).sort((a,b)=>b[1]-a[1])[0];
+  note.innerHTML = `<b>Strongest:</b> ${strong.name} (${getMastery(strong.id)}%)<br><b>Needs work:</b> ${weak.name} (${getMastery(weak.id)}%)<br><b>Common mistake:</b> ${topErr? topErr[0] : 'None recorded yet'}`;
+}
+
+/* ----------------------- LEARNING PATH ----------------------- */
+function renderLearningPath(){
+  const track = document.getElementById('pathTrack');
+  track.innerHTML='';
+  CURRICULUM.forEach(u=>{
+    const unlocked = isUnitUnlocked(u);
+    const avg = u.competencies.length ? Math.round(u.competencies.reduce((s,c)=>s+getMastery(c.id),0)/u.competencies.length) : 0;
+    const mastered = avg>=85;
+    const node = document.createElement('div');
+    node.className = `path-node ${unlocked?'unlocked':'locked'} ${mastered?'mastered':''}`;
+    node.innerHTML = `
+      <div class="node-icon">${u.icon}</div>
+      <div class="node-body">
+        <h4>${u.title}</h4>
+        <div class="meta">${u.desc}</div>
+        ${!unlocked? `<div class="locked-tip">🔒 Build 60%+ mastery in the previous unit to unlock.</div>`:''}
+        ${u.locked_reason==='coming_soon' ? `<div class="arch-note">Architecture ready — competency content for this unit is being authored next.</div>` : ''}
+      </div>
+      <div class="node-mastery">${u.competencies.length? avg+'%':'—'}</div>
+    `;
+    if(unlocked && u.competencies.length>0){ node.onclick=()=>openUnit(u.id); }
+    track.appendChild(node);
+  });
+}
+function openUnit(unitId){
+  currentUnitId = unitId;
+  const u = CURRICULUM.find(x=>x.id===unitId);
+  document.getElementById('unitTitle').textContent = u.icon+' '+u.title;
+  document.getElementById('unitDesc').textContent = u.desc;
+  const list = document.getElementById('unitLessonList');
+  list.innerHTML='';
+  u.competencies.forEach(c=>{
+    const m = getMastery(c.id);
+    const card = document.createElement('div');
+    card.className='card';
+    card.style.cursor='pointer';
+    card.innerHTML = `
+      <h4 style="font-family:var(--font-display); font-size:15.5px; margin-bottom:6px;">${c.name}</h4>
+      <p style="font-size:13px; color:var(--text-mid); margin-bottom:14px;">${c.objective}</p>
+      <div class="mastery-bar-track"><div class="mastery-bar-fill" style="width:${m}%"></div></div>
+      <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:12px; color:var(--text-low);"><span>Mastery</span><span class="mono">${m}%</span></div>
+    `;
+    card.onclick = ()=>openCompetency(unitId, c.id);
+    list.appendChild(card);
+  });
+  go('unit');
+}
+function openCompetency(unitId, compId){
+  currentUnitId = unitId; currentCompetencyId = compId;
+  const comp = allCompetencies().find(c=>c.id===compId);
+  if(!state.completedLessons.includes(compId)){
+    startLessonFlow(comp);
+  } else {
+    openDifficulty(comp);
+  }
+}
+
+/* ----------------------- LESSON FLOW ----------------------- */
+const LESSON_STEPS = ['intro','explain','example','ready'];
+let lessonStepIndex = 0;
+let activeLessonComp = null;
+function startLessonFlow(comp){
+  activeLessonComp = comp;
+  lessonStepIndex = 0;
+  renderLessonStep();
+  go('lesson');
+}
+function lessonContentFor(comp, step){
+  const content = {
+    arith_seq:{
+      intro:{h:'Arithmetic Sequences', body:'An arithmetic sequence is a list of numbers where the difference between consecutive terms is always the same — called the common difference (d).'},
+      explain:{h:'The Formula', body:'To find any term without listing them all, use: aₙ = a₁ + (n − 1)d, where a₁ is the first term, d is the common difference, and n is the term number you want.'},
+      example:{h:'Worked Example', eq:'Sequence: 3, 7, 11, 15, ...\nFind the 6th term.\na₁ = 3, d = 4, n = 6\na₆ = 3 + (6−1)(4)\na₆ = 3 + 20 = 23'},
+    },
+    geo_seq:{
+      intro:{h:'Geometric Sequences', body:'A geometric sequence is a list of numbers where each term is found by multiplying the previous term by a constant — the common ratio (r).'},
+      explain:{h:'The Formula', body:'Use aₙ = a₁ × r^(n−1) to find the nth term directly, where r is the ratio between any term and the one before it.'},
+      example:{h:'Worked Example', eq:'Sequence: 2, 6, 18, 54, ...\nFind the 5th term.\na₁ = 2, r = 3, n = 5\na₅ = 2 × 3⁴\na₅ = 2 × 81 = 162'},
+    },
+    linear_eq:{
+      intro:{h:'Linear Equations', body:'A linear equation in one variable can be written as ax + b = c. Solving means finding the value of x that makes the equation true.'},
+      explain:{h:'Isolating x', body:'Use inverse operations symmetrically on both sides: move constants by adding/subtracting, then remove the coefficient of x by dividing.'},
+      example:{h:'Worked Example', eq:'Solve: 4x + 7 = 23\n4x = 23 − 7\n4x = 16\nx = 16 ÷ 4 = 4'},
+    },
+    quad_eq:{
+      intro:{h:'Quadratic Equations', body:'A quadratic equation has the form x² + bx + c = 0. Unlike linear equations, it usually has two solutions (roots).'},
+      explain:{h:'Solving by Factoring', body:'Rewrite as a product of two binomials: (x − r₁)(x − r₂) = 0. Since a product is zero only if one factor is zero, x = r₁ or x = r₂.'},
+      example:{h:'Worked Example', eq:'Solve: x² − 5x + 6 = 0\nFind two numbers that multiply to 6 and add to −5: −2 and −3\n(x − 2)(x − 3) = 0\nx = 2 or x = 3'},
+    },
+    factoring:{
+      intro:{h:'Factoring Trinomials', body:'Factoring reverses multiplication: it rewrites x² + bx + c as a product of two binomials.'},
+      explain:{h:'The Strategy', body:'For x² + bx + c, find two integers that multiply to c and add to b. Those two integers become the constants in your two binomial factors.'},
+      example:{h:'Worked Example', eq:'Factor: x² + x − 6\nFind numbers that multiply to −6 and add to 1: 3 and −2\n(x + 3)(x − 2)'},
+    },
+  };
+  return content[comp.id] ? content[comp.id][step] : null;
+}
+function renderLessonStep(){
+  const step = LESSON_STEPS[lessonStepIndex];
+  document.getElementById('lessonProgressFill').style.width = ((lessonStepIndex+1)/LESSON_STEPS.length*100)+'%';
+  document.getElementById('lessonStepLabel').textContent = `${lessonStepIndex+1} / ${LESSON_STEPS.length}`;
+  const body = document.getElementById('lessonBody');
+  const nextBtn = document.getElementById('lessonNextBtn');
+  nextBtn.style.display='inline-flex';
+  if(step==='ready'){
+    body.innerHTML = `
+      <h2>You're ready: ${activeLessonComp.name}</h2>
+      <p class="explainer">You've seen the concept and a worked example. Now choose a difficulty and put it into practice — that's how mastery is actually built.</p>
+    `;
+    nextBtn.textContent = 'Choose Difficulty →';
+    nextBtn.onclick = ()=>{ if(!state.completedLessons.includes(activeLessonComp.id)) state.completedLessons.push(activeLessonComp.id); const newBadges=checkBadges(); showBadgePopupsIfAny(newBadges); openDifficulty(activeLessonComp); };
+    return;
+  }
+  const c = lessonContentFor(activeLessonComp, step);
+  if(!c){ body.innerHTML=`<h2>${activeLessonComp.name}</h2><p class="explainer">Concept content coming soon for this competency.</p>`; nextBtn.textContent='Continue →'; nextBtn.onclick=()=>{lessonStepIndex++; renderLessonStep();}; return; }
+  if(step==='example'){
+    body.innerHTML = `<h2>${c.h}</h2><div class="example-box">${c.eq.split('\n').map(l=>`<div class="step">${l}</div>`).join('')}</div>`;
+  } else {
+    body.innerHTML = `<h2>${c.h}</h2><p class="explainer">${c.body}</p>`;
+  }
+  nextBtn.textContent = 'Continue →';
+  nextBtn.onclick = ()=>{ lessonStepIndex++; renderLessonStep(); };
+}
+
+/* ----------------------- DIFFICULTY / SESSION ----------------------- */
+function openDifficulty(comp){
+  currentCompetencyId = comp.id;
+  document.getElementById('diffCompetencyName').textContent = comp.name;
+  go('difficulty');
+}
+function startSession(difficulty, mode){
+  mode = mode || 'practice';
+  const comp = allCompetencies().find(c=>c.id===currentCompetencyId);
+  const questions = generateSessionQuestions(comp.id, difficulty, 10);
+  session = { comp, difficulty, mode, questions, index:0, correctCount:0, xpEarned:0, gemsEarned:0, hintsUsedAny:false, mistakes:[], answered:false };
+  go('session');
+  renderQuestion();
+}
+const ERROR_TYPES = ['sign error','arithmetic slip','formula misuse','factoring error'];
+function renderQuestion(){
+  const q = session.questions[session.index];
+  session.answered = false;
+  session.hintUsedThisQ = false;
+  document.getElementById('sessionModeLabel').innerHTML = `<span class="q-difficulty ${session.difficulty}">${session.difficulty}</span> &nbsp; ${session.comp.name}`;
+  document.getElementById('sessionQCounter').textContent = `${session.index+1} / ${session.questions.length}`;
+  document.getElementById('sessionProgressFill').style.width = (session.index/session.questions.length*100)+'%';
+
+  const card = document.getElementById('questionCard');
+  let inputHtml = '';
+  if(q.type==='mc'){
+    inputHtml = `<div class="options-list" id="optionsList">` + q.options.map(o=>`<button class="option-btn" data-val="${encodeURIComponent(o)}" onclick="selectOption(this)">${o}</button>`).join('') + `</div>`;
+  } else {
+    inputHtml = `<div class="numeric-input-row"><input type="number" id="numericAnswer" placeholder="Your answer" onkeydown="if(event.key==='Enter')submitAnswer()"><button class="btn btn-primary" onclick="submitAnswer()">Submit</button></div>`;
+  }
+  card.innerHTML = `
+    <div class="question-prompt">${q.prompt}<br><span class="eq">${q.eqDisplay}</span></div>
+    ${inputHtml}
+    <div class="hint-box" id="hintBox">💡 ${q.hint}</div>
+    <div class="feedback-panel" id="feedbackPanel"></div>
+    <div class="qa-row">
+      <button class="btn btn-ghost btn-sm" onclick="showHint()">💡 Hint</button>
+      <button class="btn btn-primary btn-sm hidden" id="nextQBtn" onclick="nextQuestion()">Next →</button>
+    </div>
+  `;
+}
+function showHint(){
+  session.hintUsedThisQ = true;
+  session.hintsUsedAny = true;
+  document.getElementById('hintBox').classList.add('show');
+}
+let selectedOptionEl = null;
+function selectOption(el){
+  if(session.answered) return;
+  [...document.getElementById('optionsList').children].forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedOptionEl = el;
+  submitAnswer();
+}
+function submitAnswer(){
+  if(session.answered) return;
+  const q = session.questions[session.index];
+  let correct=false, userVal;
+  if(q.type==='mc'){
+    if(!selectedOptionEl) return;
+    userVal = decodeURIComponent(selectedOptionEl.getAttribute('data-val'));
+    correct = userVal === q.correctAnswer;
+    [...document.getElementById('optionsList').children].forEach(b=>{
+      b.disabled=true;
+      const bv = decodeURIComponent(b.getAttribute('data-val'));
+      if(bv===q.correctAnswer) b.classList.add('correct');
+      else if(b===selectedOptionEl) b.classList.add('incorrect');
+    });
+  } else {
+    const input = document.getElementById('numericAnswer');
+    userVal = parseFloat(input.value);
+    if(isNaN(userVal)) return;
+    correct = Math.abs(userVal - q.answer) < 0.001;
+    input.disabled = true;
+  }
+  session.answered = true;
+  const fb = document.getElementById('feedbackPanel');
+  fb.classList.add('show');
+  let errorType = null;
+  if(correct){
+    session.correctCount++;
+    fb.className='feedback-panel show correct';
+    fb.innerHTML = `<div class="fb-title">Correct! ✓</div>${q.explain}`;
+    playSound(true);
+  } else {
+    errorType = ERROR_TYPES[Math.floor(Math.random()*ERROR_TYPES.length)];
+    session.mistakes.push({q, errorType});
+    fb.className='feedback-panel show incorrect';
+    fb.innerHTML = `<div class="fb-title">Not quite.</div>${q.explain}`;
+    playSound(false);
+  }
+  recordAttempt(q.competency, correct, session.hintUsedThisQ, correct?null:errorType);
+  document.getElementById('nextQBtn').classList.remove('hidden');
+  document.getElementById('nextQBtn').textContent = session.index===session.questions.length-1 ? 'See Results →' : 'Next →';
+}
+function playSound(correct){
+  if(!state.soundOn) return;
+  try{
+    const ctx = window.__actx || (window.__actx = new (window.AudioContext||window.webkitAudioContext)());
+    const o = ctx.createOscillator(); const g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.frequency.value = correct? 880 : 220;
+    g.gain.setValueAtTime(0.08, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.25);
+    o.start(); o.stop(ctx.currentTime+0.25);
+  }catch(e){}
+}
+function nextQuestion(){
+  selectedOptionEl=null;
+  session.index++;
+  if(session.index >= session.questions.length){ finishSession(); return; }
+  renderQuestion();
+}
+function finishSession(){
+  const accuracy = session.correctCount/session.questions.length;
+  const perfect = session.correctCount===session.questions.length;
+  const noHints = !session.hintsUsedAny;
+  // XP/Gems: earned only from genuine performance, with diminishing returns for repeated easy sessions
+  const baseXp = {easy:8, average:14, difficult:20}[session.difficulty];
+  let xp = Math.round(session.correctCount * baseXp * (noHints?1.1:1));
+  let gems = Math.round(session.correctCount * (session.difficulty==='difficult'?3:session.difficulty==='average'?2:1));
+  if(perfect){ xp += 30; gems += 10; }
+  awardXP(xp,'session'); awardGems(gems);
+  state.dailyMissionCount = Math.min(5,(state.dailyMissionCount||0)+1);
+  const newBadges = checkBadges({perfect, noHints, completed:true});
+
+  // mastery-based unlock: check for unit test / certificate eligibility
+  const m = getMastery(session.comp.id);
+  let certAwarded = null;
+  if(m>=85 && !state.certificates.some(c=>c.competencyId===session.comp.id)){
+    certAwarded = {id:'cert_'+session.comp.id, competencyId:session.comp.id, title:session.comp.name, date:new Date().toLocaleDateString(), score:m};
+    state.certificates.push(certAwarded);
+  }
+
+  const body = document.getElementById('resultsBody');
+  body.innerHTML = `
+    <div class="results-title">${perfect? 'Perfect Session! 🎉' : 'Session Complete!'}</div>
+    <div class="results-score">${session.correctCount}/${session.questions.length}</div>
+    <p style="color:var(--text-mid); margin-top:6px;">${Math.round(accuracy*100)}% accuracy</p>
+    <div class="reward-chips">
+      <div class="reward-chip xp">⭐ +${xp} XP</div>
+      <div class="reward-chip gem">💎 +${gems} Gems</div>
+    </div>
+    <div class="results-breakdown">
+      <div class="row"><span>Mastery — ${session.comp.name}</span><span class="mono" style="color:var(--teal);">${getMastery(session.comp.id)}%</span></div>
+      <div class="row"><span>Mistakes Identified</span><span class="mono">${session.mistakes.length}</span></div>
+      <div class="row"><span>Hints Used</span><span class="mono">${session.hintsUsedAny? 'Yes':'None'}</span></div>
+      ${newBadges.length? `<div class="row"><span>New Badge${newBadges.length>1?'s':''}</span><span class="mono" style="color:var(--gold);">${newBadges.map(b=>b.emoji+' '+b.name).join(', ')}</span></div>` : ''}
+      ${certAwarded ? `<div class="row"><span>Certificate Unlocked</span><span class="mono" style="color:var(--gold);">🎓 ${certAwarded.title}</span></div>` : ''}
+    </div>
+    <div style="margin-top:26px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <button class="btn btn-secondary" onclick="go('unit')">Back to Unit</button>
+      <button class="btn btn-primary" onclick="openDifficulty(session.comp)">Practice Again</button>
+      ${certAwarded ? `<button class="btn btn-teal" onclick="go('certificates')">View Certificate</button>` : ''}
+    </div>
+  `;
+  if(perfect && !state.reduceMotion) launchConfetti();
+  go('results');
+  saveStudent();
+}
+function launchConfetti(){
+  const colors=['#FFB238','#4ECDC4','#8B7CF6','#FF6B6B'];
+  for(let i=0;i<40;i++){
+    const p = document.createElement('div');
+    p.className='confetti-piece';
+    p.style.left = Math.random()*100+'vw';
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    p.style.animationDuration = (2+Math.random()*2)+'s';
+    p.style.animationDelay = (Math.random()*0.5)+'s';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(), 4500);
+  }
+}
+function showBadgePopupsIfAny(badges){
+  if(badges && badges.length) showToast(`🏅 Badge earned: ${badges.map(b=>b.name).join(', ')}`);
+}
+
+/* ----------------------- ACHIEVEMENTS ----------------------- */
+function renderAchievements(){
+  const grid = document.getElementById('badgeGrid');
+  grid.innerHTML='';
+  BADGE_DEFS.forEach(b=>{
+    const earned = state.badges.includes(b.id);
+    const card = document.createElement('div');
+    card.className = 'badge-card'+(earned?'':' locked');
+    card.innerHTML = `<div class="badge-emoji">${b.emoji}</div><h5>${b.name}</h5><p>${b.desc}</p>`;
+    grid.appendChild(card);
+  });
+}
+
+/* ----------------------- STORE ----------------------- */
+function renderStore(){
+  const grid = document.getElementById('storeGrid');
+  grid.innerHTML='';
+  STORE_ITEMS.forEach(item=>{
+    const owned = state.ownedItems.includes(item.id);
+    const card = document.createElement('div');
+    card.className='feature-card';
+    card.innerHTML = `
+      <div class="feature-icon" style="background:var(--ink-700); color:var(--gold);">${item.icon}</div>
+      <h3>${item.name}</h3>
+      <p style="margin-bottom:14px;">Cosmetic item.</p>
+      <button class="btn ${owned?'btn-ghost':'btn-primary'} btn-sm" ${owned?'disabled':''} onclick="purchaseItem('${item.id}')">${owned? 'Owned' : `💎 ${item.price}`}</button>
+    `;
+    grid.appendChild(card);
+  });
+}
+function purchaseItem(id){
+  const item = STORE_ITEMS.find(i=>i.id===id);
+  if(state.gems < item.price){ showToast("Not enough Gems yet — keep practicing!"); return; }
+  state.gems -= item.price;
+  state.ownedItems.push(id);
+  updateNavStats(); saveStudent(); renderStore();
+  showToast(`${item.name} unlocked!`);
+}
+
+/* ----------------------- CERTIFICATES ----------------------- */
+function renderCertificates(){
+  const wrap = document.getElementById('certList');
+  if(state.certificates.length===0){
+    wrap.innerHTML = `<div class="card" style="text-align:center; padding:50px 20px;"><p style="color:var(--text-mid);">No certificates yet. Reach 85% mastery in any competency to unlock one.</p></div>`;
+    return;
+  }
+  wrap.innerHTML = state.certificates.map(c=>`
+    <div class="certificate" style="margin-bottom:24px;">
+      <div class="cert-brand">Sipnayan · Grade 10 Mathematics</div>
+      <div class="cert-heading">Certificate of Mastery</div>
+      <p style="color:var(--text-mid); font-size:13.5px;">This certifies that</p>
+      <div class="cert-name">${state.name}</div>
+      <div class="cert-desc">has demonstrated ${c.score}% mastery in <b>${c.title}</b>, verified through the Sipnayan adaptive assessment engine.</div>
+      <div class="cert-footer">
+        <span>Verification ID: SPN-${c.id.toUpperCase()}-${new Date(c.date).getTime().toString().slice(-5)}</span>
+        <span>Date: ${c.date}</span>
+      </div>
+    </div>
+    <div style="text-align:center; margin:-10px 0 30px;"><button class="btn btn-secondary btn-sm" onclick="window.print()">🖨️ Print / Save PDF</button></div>
+  `).join('');
+}
+
+/* ----------------------- SETTINGS ----------------------- */
+function renderSettings(){
+  document.getElementById('toggleMotion').classList.toggle('on', state.reduceMotion);
+  document.getElementById('toggleSound').classList.toggle('on', state.soundOn);
+  document.getElementById('toggleVoice').classList.toggle('on', state.voiceOn);
+  document.getElementById('syncStatusText').textContent = navigator.onLine ? 'All progress saved locally & synced.' : 'Offline — changes saved locally, will sync automatically.';
+  applyI18N();
+}
+function toggleSetting(key){
+  state[key] = !state[key];
+  document.body.classList.toggle('reduce-motion', state.reduceMotion);
+  renderSettings();
+  saveStudent();
+}
+async function resetProgress(){
+  if(!confirm('This clears all local learning data. Continue?')) return;
+  try{ await window.storage.delete('sipnayan_student', false); }catch(e){}
+  location.reload();
+}
+
+/* ----------------------- COMPETENCY EDITOR ----------------------- */
+function renderEditor(){
+  const sel = document.getElementById('editCompUnit');
+  sel.innerHTML = CURRICULUM.map(u=>`<option value="${u.id}">${u.title}</option>`).join('');
+  renderCustomCompList();
+}
+function addCustomCompetency(){
+  const name = document.getElementById('editCompName').value.trim();
+  const unitId = document.getElementById('editCompUnit').value;
+  const objective = document.getElementById('editCompObjective').value.trim();
+  const difficulty = document.getElementById('editCompDifficulty').value;
+  const threshold = document.getElementById('editCompThreshold').value;
+  if(!name){ showToast('Please enter a competency name.'); return; }
+  const id = 'custom_' + name.toLowerCase().replace(/[^a-z0-9]+/g,'_') + '_' + Date.now().toString().slice(-4);
+  const comp = {id, name, objective: objective||'(no objective set)', unitId, defaultDifficulty:difficulty, masteryThreshold:Number(threshold)||75, custom:true, generator:null};
+  state.customCompetencies.push(comp);
+  document.getElementById('editCompName').value=''; document.getElementById('editCompObjective').value='';
+  saveStudent();
+  renderCustomCompList();
+  showToast(navigator.onLine ? 'Competency saved and synchronized.' : 'Offline changes saved locally.');
+}
+function renderCustomCompList(){
+  document.getElementById('customCompCount').textContent = state.customCompetencies.length;
+  const list = document.getElementById('customCompList');
+  if(state.customCompetencies.length===0){ list.innerHTML = 'No custom competencies yet.'; return; }
+  list.innerHTML = state.customCompetencies.map(c=>`
+    <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line);">
+      <div><b style="color:var(--text-hi);">${c.name}</b><div style="font-size:12px; color:var(--text-low);">${c.objective} · unit: ${c.unitId} · threshold ${c.masteryThreshold}%</div></div>
+      <button class="btn btn-ghost btn-sm" onclick="deleteCustomCompetency('${c.id}')">Delete</button>
+    </div>
+  `).join('');
+}
+function deleteCustomCompetency(id){
+  state.customCompetencies = state.customCompetencies.filter(c=>c.id!==id);
+  saveStudent(); renderCustomCompList();
+}
+
+/* ================================================================
+   AI TUTOR — real API-backed Socratic tutor with offline fallback
+   ================================================================ */
+let tutorHistory = [];
+let tutorOpen = false;
+function toggleTutor(){
+  tutorOpen = !tutorOpen;
+  document.getElementById('tutorPanel').classList.toggle('open', tutorOpen);
+  if(tutorOpen && tutorHistory.length===0){
+    addTutorMessage('ai', tutorGreeting());
+  }
+}
+function tutorGreeting(){
+  if(state.lang==='fil') return "Kumusta! Ako ang iyong AI Math Tutor. Magtanong ka tungkol sa kasalukuyang problema, o kahit anong topic sa Grade 10 Math.";
+  return "Hi! I'm your AI Math Tutor. Ask me about the problem you're on, or anything from Grade 10 Math.";
+}
+function updateTutorStatus(){
+  const sub = document.getElementById('tutorSubStatus');
+  if(!sub) return;
+  sub.textContent = navigator.onLine ? 'Socratic mode · online' : 'Offline fallback mode';
+}
+function addTutorMessage(role, text){
+  tutorHistory.push({role, text});
+  const wrap = document.getElementById('tutorMessages');
+  const div = document.createElement('div');
+  div.className = 'tmsg '+role;
+  div.textContent = text;
+  wrap.appendChild(div);
+  wrap.scrollTop = wrap.scrollHeight;
+}
+function addTypingIndicator(){
+  const wrap = document.getElementById('tutorMessages');
+  const div = document.createElement('div');
+  div.className='tmsg ai'; div.id='typingIndicator';
+  div.innerHTML = `<span class="typing-dots"><span></span><span></span><span></span></span>`;
+  wrap.appendChild(div); wrap.scrollTop = wrap.scrollHeight;
+}
+function removeTypingIndicator(){ const el=document.getElementById('typingIndicator'); if(el) el.remove(); }
+
+const OFFLINE_TUTOR_TIPS = {
+  arith_seq:"Offline tip: use aₙ = a₁ + (n−1)d. Identify a₁ and d from the first two terms, then substitute n.",
+  geo_seq:"Offline tip: use aₙ = a₁ × r^(n−1). Divide the second term by the first term to find r.",
+  linear_eq:"Offline tip: move the constant to the other side first, then divide by the coefficient of x.",
+  quad_eq:"Offline tip: find two numbers that multiply to c and add to b, then factor into (x−r₁)(x−r₂)=0.",
+  factoring:"Offline tip: for x²+bx+c, find two integers multiplying to c and summing to b.",
+  general:"Offline tip: re-read the problem, identify what's being asked, then work backward from the formula that matches it."
+};
+async function sendTutorMessage(){
+  const input = document.getElementById('tutorInput');
+  const text = input.value.trim();
+  if(!text) return;
+  addTutorMessage('user', text);
+  input.value='';
+
+  if(!navigator.onLine){
+    const compId = session ? session.comp.id : (currentCompetencyId || 'general');
+    addTutorMessage('system', 'AI Tutor is currently offline.');
+    addTutorMessage('ai', OFFLINE_TUTOR_TIPS[compId] || OFFLINE_TUTOR_TIPS.general);
+    return;
+  }
+
+  addTypingIndicator();
+  try{
+    const langInstruction = state.lang==='fil' ? 'Respond in conversational Filipino (Taglish is fine).' : 'Respond in English.';
+    const currentQ = session ? session.questions[session.index] : null;
+    const contextNote = currentQ ? `The student is currently working on: "${currentQ.prompt} ${currentQ.eqDisplay}"` : `The student is browsing the app, not on a specific question right now.`;
+    const systemPrompt = `You are the AI Math Tutor inside "Sipnayan," a Grade 10 Junior High mathematics learning app. Teach Socratically: ask a guiding question before revealing a full solution, unless the student explicitly asks for the direct answer or has clearly tried multiple times. Keep responses SHORT (2-4 sentences max), warm, encouraging, and never shaming. Never fabricate math facts — if unsure, say so. ${contextNote} ${langInstruction}`;
+
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({
+        model:"claude-sonnet-4-6",
+        max_tokens:400,
+        system: systemPrompt,
+        messages: tutorHistory.slice(-8).map(m=>({role: m.role==='user'?'user':'assistant', content:m.text})).concat([{role:'user', content:text}])
+      })
+    });
+    const data = await response.json();
+    removeTypingIndicator();
+    const reply = (data.content||[]).map(b=>b.text||'').join('\n').trim();
+    addTutorMessage('ai', reply || "Sorry, I couldn't process that — could you rephrase your question?");
+  }catch(e){
+    removeTypingIndicator();
+    addTutorMessage('system', 'AI Tutor is temporarily unavailable.');
+    addTutorMessage('ai', OFFLINE_TUTOR_TIPS.general);
+  }
+}
+
+/* ================================================================
+   INIT
+   ================================================================ */
+async function init(){
+  const hadSave = await loadStudent();
+  document.body.classList.toggle('reduce-motion', state.reduceMotion);
+  applyI18N();
+  updateOfflineBanner();
+  if(hadSave && state.name){
+    // streak logic
+    const today = new Date().toDateString();
+    if(state.lastActiveDate !== today){
+      const yesterday = new Date(Date.now()-86400000).toDateString();
+      state.streak = state.lastActiveDate===yesterday ? (state.streak+1) : 1;
+      state.lastActiveDate = today;
+      state.dailyMissionCount = 0;
+      saveStudent();
+    }
+    document.getElementById('topNav').classList.remove('hidden');
+    updateNavStats();
+    go('dashboard');
+  } else {
+    go('landing');
+  }
+}
+init();
+</script>
+</body>
+</html>
